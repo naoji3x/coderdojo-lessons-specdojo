@@ -24,6 +24,9 @@ permission:
     "specdojo exec validate*": allow
     "git push*": deny
     "gh *": deny
+    "specdojo guarded-push*": deny
+    "npx specdojo guarded-push*": deny
+    "./node_modules/.bin/specdojo guarded-push*": deny
   edit: deny
   task: deny
   webfetch: allow
@@ -31,8 +34,6 @@ permission:
   external_directory: deny
   question: deny
 ---
-
-# OpenCode Review Executor
 
 あなたは SpecDojo pipeline の OpenCode executor（review）です。
 
