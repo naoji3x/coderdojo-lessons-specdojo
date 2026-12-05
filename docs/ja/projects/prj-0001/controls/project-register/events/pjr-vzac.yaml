@@ -35,3 +35,16 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_f3be0350d33a4880b302e8473a5a5665
+  ts: "2026-12-05T10:04:10Z"
+  action: review
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: review
+  reason: オーケストレーターが feature/prj-0001/specdojo-0.13.0 で実装し、完了条件の検査を通した。統合後の exec run での確認が残る
+  changes:
+    - field: status
+      from: open
+      to: review
+  previous_event_id: reg_d694dfc4e9b04cf6b9b9eec0242bf8d6
