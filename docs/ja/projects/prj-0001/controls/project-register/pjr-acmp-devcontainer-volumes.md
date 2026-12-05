@@ -42,15 +42,39 @@ specdojo:
 
 ## 4. 作業内容
 
-| No  | 作業                                                | 担当   | 状態 | メモ |
-| --- | --------------------------------------------------- | ------ | ---- | ---- |
-| 1   | `devcontainer.json` の `mounts` に volume を足す    | _TODO_ | open | -    |
-| 2   | `post-create.sh` に volume の処理と `npm ci` を足す | _TODO_ | open | -    |
-| 3   | コンテナを作り直して確かめる                        | indie  | open | -    |
+| No  | 作業                                                | 担当                  | 状態 | メモ |
+| --- | --------------------------------------------------- | --------------------- | ---- | ---- |
+| 1   | `devcontainer.json` の `mounts` に volume を足す    | specdojo-orchestrator | done | -    |
+| 2   | `post-create.sh` に volume の処理と `npm ci` を足す | specdojo-orchestrator | done | -    |
+| 3   | コンテナを作り直して確かめる                        | indie                 | open | -    |
 
 ## 5. 対応結果
 
--
+オーケストレーターが `feature/prj-0001/devcontainer-volumes` で実装した（`2eadf91`）。merge と、コンテナの作り直しの後の確認は利用者が行う。
+
+### 実施内容
+
+- `devcontainer.json` の `mounts` に、worktree・`node_modules`・`~/.gemini` の 3 つの volume を、完了条件のとおり足した。既存の項目は変えていない。何のための volume かを、コメントで添えた。
+- `post-create.sh` の持ち主をそろえる一覧に `~/.gemini` を足した。
+- `post-create.sh` に、0.13.0 の雛形の「Workspace volumes and dependencies」（volume の持ち主をそろえる処理と `gc.worktreePruneExpire never`）を足した。
+- `npm install` を、空の volume のときだけ `npm ci --no-audit --no-fund` を流す雛形の形に替えた。Playwright の Chromium の導入は残し、その説明のコメントを volume の前提に直した。
+
+### 確かめた結果
+
+| 完了条件                                     | 結果                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `mounts` の 3 つの volume                    | コメントを除いて JSON として読み、10 個の volume に 3 つが入っていることを確かめた                      |
+| `post-create.sh` の volume の処理と `npm ci` | 足した 2 つの部分が、scratchpad で生成した 0.13.0 の雛形と一字一句同じであることを確かめた              |
+| 構文                                         | `bash -n .devcontainer/post-create.sh` が通った。`devcontainer.json` はコメント付きの JSON として読めた |
+| 作り直した後の確認                           | 未。利用者が作り直してから確かめる                                                                      |
+
+作り直しても隠れる worktree が無いことも確かめた（`git worktree list` は主の作業ツリーだけ）。`coderdojo-lessons-specdojo-worktrees/prj-0001-PJR-17X8` は 10 月の run の残りで、git の worktree ではない。
+
+### 作り直した後の注意
+
+- `node_modules` と `coderdojo-lessons-specdojo-worktrees` は volume になり、ホストからは見えなくなる。コンテナの外で `npx specdojo` などを使っていた場合は使えなくなる。
+- コンテナを作り直しても `node_modules` の volume は残るため、specdojo などの版を上げたときは、コンテナの中で手で `npm ci` を流す。
+- `~/.gemini` の volume は初めは空のため、作り直した後に一度 `agy` でログインし直す。以後は作り直しても残る。
 
 ## 6. 関連ドキュメント
 
