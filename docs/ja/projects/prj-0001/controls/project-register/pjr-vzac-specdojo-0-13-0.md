@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-vzac-specdojo-0-13-0
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T09:56:40Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T10:55:46Z"
+  conclusion: specdojo を 0.13.0 に上げ、agy と Copilot の起動の設定を直した。統合後の PJR-7DZE の exec run で、agy の起動と統合が動くことを確かめた
 ---
 
 # PJR-VZAC specdojo を 0.13.0 に上げる
