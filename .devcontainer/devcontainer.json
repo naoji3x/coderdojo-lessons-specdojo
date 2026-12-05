@@ -36,11 +36,17 @@
   "mounts": [
     "source=coderdojo-lessons-specdojo-specdojo-git,target=/home/node/.config/git,type=volume",
     "source=coderdojo-lessons-specdojo-specdojo-gh,target=/home/node/.config/gh,type=volume",
+    // exec の worktree（worktree_base）と node_modules は、ホストと共有するフォルダでは遅いため
+    // named volume に置く（specdojo 0.12.0 の雛形、PJR-37YQ）。post-create.sh の WORKTREE_DIR と合わせる。
+    "source=coderdojo-lessons-specdojo-specdojo-worktrees,target=/workspaces/coderdojo-lessons-workspace/coderdojo-lessons-specdojo-worktrees,type=volume",
+    "source=coderdojo-lessons-specdojo-specdojo-node-modules,target=/workspaces/coderdojo-lessons-workspace/${localWorkspaceFolderBasename}/node_modules,type=volume",
     "source=coderdojo-lessons-specdojo-specdojo-claude,target=/home/node/.claude,type=volume",
     "source=coderdojo-lessons-specdojo-specdojo-codex,target=/home/node/.codex,type=volume",
     "source=coderdojo-lessons-specdojo-specdojo-opencode,target=/home/node/.config/opencode,type=volume",
     "source=coderdojo-lessons-specdojo-specdojo-opencode-data,target=/home/node/.local/share/opencode,type=volume",
-    "source=coderdojo-lessons-specdojo-specdojo-antigravity,target=/home/node/.config/antigravity,type=volume"
+    "source=coderdojo-lessons-specdojo-specdojo-antigravity,target=/home/node/.config/antigravity,type=volume",
+    // agy のログインと設定（~/.gemini/antigravity-cli）を、作り直しても残す。
+    "source=coderdojo-lessons-specdojo-specdojo-gemini,target=/home/node/.gemini,type=volume"
   ],
   "containerEnv": {
     "GIT_CONFIG_GLOBAL": "/home/node/.config/git/config",
