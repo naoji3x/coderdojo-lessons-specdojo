@@ -15,3 +15,6 @@ docs/**/execution/exec/.locks/
 /specdojo-kata-staging/
 
 .specdojo/specdojo.local.config.json
+
+# macOS の Finder が生成するディレクトリ設定ファイル
+.DS_Store

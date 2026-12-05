@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-7DZE",
+  "run_id": "pjr-7dze-20261205T104541Z-f1d9dbf1",
+  "stage": {
+    "role": "executor",
+    "actor": "neon-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-05T10:49:24.562Z",
+    "completed_at": "2026-12-05T10:52:53.444Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": ".gitignore",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7dze-ignore-ds-store.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": ".gitignore",
+      "status": "M"
+    },
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-7dze-ignore-ds-store.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 2,
+    "summary": ".gitignore                                                   |  3 +++\n .../controls/project-register/pjr-7dze-ignore-ds-store.md    | 12 +++++++-----\n .../PJR-7DZE/20261205T104541Z-f1d9dbf1/pipeline-state.json   | 10 +++++-----\n 3 files changed, 15 insertions(+), 10 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-7dze-ignore-ds-store.md",
+      "status": "passed",
+      "summary": "整形済み（unchanged）"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint -- docs/ja/projects/prj-0001/controls/project-register/pjr-7dze-ignore-ds-store.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "node tools/check-slidev-files.mjs docs/ja/projects/prj-0001/controls/project-register/pjr-7dze-ignore-ds-store.md",
+      "status": "passed",
+      "summary": "エラーなし"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate",
+      "status": "passed",
+      "summary": "`dct-scratch-lessons.yaml` と `dct-index.yaml` が OK"
+    },
+    {
+      "source": "executor",
+      "command": "git check-ignore -v .DS_Store .specdojo/.DS_Store docs/.DS_Store",
+      "status": "passed",
+      "summary": "3 パスすべて `.gitignore:20:.DS_Store` に一致"
+    },
+    {
+      "source": "executor",
+      "command": "git status --porcelain",
+      "status": "passed",
+      "summary": "`.DS_Store` が出ないことを確認"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "非適用",
+      "reason": "`package.json` に `validate:history-links` script が定義されていないため"
+    },
+    {
+      "source": "executor",
+      "command": "npm run typecheck",
+      "status": "not_applicable",
+      "summary": "非適用",
+      "reason": "`package.json` に `typecheck` script が定義されておらず、対象ファイルも変更していないため"
+    },
+    {
+      "source": "executor",
+      "command": "npm run test:unit",
+      "status": "not_applicable",
+      "summary": "非適用",
+      "reason": "`package.json` に `test:unit` script が定義されておらず、`test` は `npm init` の仮 script であり、対象ファイルも変更していないため"
+    }
+  ],
+  "local_config_overrides": [
+    {
+      "external": "specdojo",
+      "kind": "external-added",
+      "path": "../specdojo"
+    }
+  ],
+  "final_message": "`.gitignore` 末尾に日本語コメント 1 行と `.DS_Store` を追記し、全階層の `.DS_Store` が除外され `git status --porcelain` に出ないこと、および個票更新後の各種静的検査の通過を確認した。",
+  "completion_status": "complete",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7DZE/20261205T104541Z-f1d9dbf1/executor.log",
+      "bytes": 2955,
+      "truncated": false
+    },
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7DZE/20261205T104541Z-f1d9dbf1/reporter-attempt-1.stderr.log",
+      "bytes": 211,
+      "truncated": false
+    }
+  ]
+}
