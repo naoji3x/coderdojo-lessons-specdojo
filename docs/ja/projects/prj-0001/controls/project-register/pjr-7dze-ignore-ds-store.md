@@ -19,28 +19,31 @@ specdojo:
 
 ## 1. 概要
 
-macOS が作る .DS_Store を .gitignore に足し、git status に出ないようにする。0.13.0 に上げた後の exec run と agy の executor の動作確認を兼ねる
+macOS が作る `.DS_Store` が、作業ツリーに git の管理外のファイルとして出ている（リポジトリの直下と `.specdojo/` の下）。`.gitignore` に足して、`git status` に出ないようにする。
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- 0.13.0 に上げた後の `exec run --register` と、`specdojo agent launch` の形に直した agy の executor の動作確認を兼ねる（PJR-VZAC）。
+- executor は `flash-executor`（agy）で流す。
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- `.gitignore` に `.DS_Store` を足す。どの階層の `.DS_Store` にも当たる書き方にし、何のための行かを日本語のコメントで 1 行添える。
+- `git status --porcelain` に `.DS_Store` が出ない。
+- `.gitignore` のほかのファイルを変えない。既存の `.gitignore` の行を消したり並べ替えたりしない。
+- `.DS_Store` のファイル自体は消さない（git の管理の外のファイルで、利用者の環境のものである）。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                                                           | 担当           | 状態 | メモ |
+| --- | -------------------------------------------------------------- | -------------- | ---- | ---- |
+| 1   | `.gitignore` に `.DS_Store` を足す                             | flash-executor | open | -    |
+| 2   | `git status --porcelain` に `.DS_Store` が出ないことを確かめる | flash-executor | open | -    |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+-
 
 ## 6. 関連ドキュメント
 
-- _TODO_: 根拠・影響先・追跡先を `[[doc-id]]` 形式で記載する。
+- [[prj-0001:pjr-vzac-specdojo-0-13-0]]: 0.13.0 への更新。この項目の run で、統合の後の動作を確かめる。
