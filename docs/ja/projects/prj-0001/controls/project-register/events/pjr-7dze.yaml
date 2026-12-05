@@ -96,3 +96,32 @@
       from: "-"
       to: "agent exited with non-zero code: Claude Sonnet 5.5 (High)"
   previous_event_id: reg_c43e62172c294f6881590ce7b9912fdf
+- v: 1
+  id: reg_05b75a340f6241788d5c2336b37bebfa
+  ts: "2026-12-05T10:48:21Z"
+  action: start
+  actor: neon-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "agent exited with non-zero code: Claude Sonnet 5.5 (High)"
+      to: "-"
+  previous_event_id: reg_a5345682015c459497bcca8af956f70b
+- v: 1
+  id: reg_5a569b0ba7e9409084bcc8be3e1a49b7
+  ts: "2026-12-05T10:53:12Z"
+  action: review
+  actor: neon-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_05b75a340f6241788d5c2336b37bebfa
