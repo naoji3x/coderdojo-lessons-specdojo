@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_d30016c28b8a4dd195775c564d17d6a0
+  ts: "2026-12-05T10:19:44Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: Dev Container の worktree と node\_modules を volume に置く
+    - field: description
+      from: ""
+      to: 0.12.0 の雛形に合わせ、exec の worktree と node\_modules を named volume に置いて速くする。手で足した設定は保ち、高速化の部分だけを今の devcontainer.json と post-create.sh に足す
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
