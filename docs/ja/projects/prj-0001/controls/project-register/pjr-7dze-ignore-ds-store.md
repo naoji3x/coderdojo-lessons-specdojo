@@ -13,7 +13,7 @@ specdojo:
   owner: DEV
   registered_at: "2026-12-05T10:19:40Z"
   due_on: "2026-12-17"
-  block_reason: "agent exited with non-zero code: error: authentication failed or timed out"
+  block_reason: "agent exited with non-zero code: Claude Sonnet 5.5 (High)"
 ---
 
 # PJR-7DZE .DS_Store を git の管理から外す

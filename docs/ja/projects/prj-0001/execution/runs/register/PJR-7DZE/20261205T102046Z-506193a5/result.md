@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-7DZE
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-7DZE/20261205T102046Z-506193a5/plan.md
   started_at: "2026-12-05T10:20:47.009Z"
-  completed_at: "2026-12-05T10:22:54.818Z"
+  completed_at: "2026-12-05T10:26:55.971Z"
   agent: flash-executor
-  block_reason: "agent exited with non-zero code: error: authentication failed or timed out"
 ---
 
 # Edit Result

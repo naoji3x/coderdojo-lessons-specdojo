@@ -64,3 +64,35 @@
       from: "-"
       to: "agent exited with non-zero code: error: authentication failed or timed out"
   previous_event_id: reg_7a73b43e33b447a38583f28698619dac
+- v: 1
+  id: reg_c43e62172c294f6881590ce7b9912fdf
+  ts: "2026-12-05T10:26:56Z"
+  action: start
+  actor: flash-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: "agent exited with non-zero code: error: authentication failed or timed out"
+      to: "-"
+  previous_event_id: reg_4c20e38bf9674d90aa9e4e9aca9cdfad
+- v: 1
+  id: reg_a5345682015c459497bcca8af956f70b
+  ts: "2026-12-05T10:28:16Z"
+  action: wait
+  actor: flash-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: Claude Sonnet 5.5 (High)"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: Claude Sonnet 5.5 (High)"
+  previous_event_id: reg_c43e62172c294f6881590ce7b9912fdf
