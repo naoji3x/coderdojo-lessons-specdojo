@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../../../../../../specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_6cc448df81a145018f0b02cfbea1cd19
+  ts: "2026-12-05T10:19:41Z"
+  action: add
+  actor: SpecDojo
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: .DS\_Store を git の管理から外す
+    - field: description
+      from: ""
+      to: macOS が作る .DS\_Store を .gitignore に足し、git status に出ないようにする。0.13.0 に上げた後の exec run と agy の executor の動作確認を兼ねる
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: difficulty
+      from: ""
+      to: easy
+    - field: owner
+      from: ""
+      to: DEV
+    - field: registered
+      from: ""
+      to: "2026-12-05"
+    - field: due
+      from: ""
+      to: "2026-12-17"
