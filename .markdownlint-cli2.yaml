@@ -5,6 +5,9 @@
 # overrides は最初に一致した 1 つだけが使われるため、Slidev 用の override を先頭に置く（commit hook で確かめる）。
 config:
   extends: .markdownlintrc
+# specdojo が配る opencode の agent 定義は検査から外す（.markdownlintignore と同じ）。
+ignores:
+  - ".opencode/agents/**"
 overrides:
   - filter:
       - "docs/ja/specdojo/samples/**/*-slidev-sample.md"

@@ -3,3 +3,8 @@
 # overrides で Slidev 用の規則を当てる。glob は .markdownlint-cli2.yaml と同じにする。
 docs/ja/specdojo/samples/**/*-slidev-sample.md
 docs/ja/specdojo/templates/**/*-slidev-template.md
+
+# specdojo が配る opencode の agent 定義は frontmatter の後に見出しを持たない。
+# 手で直すと specdojo update が「手で直した」と判定し、上書きのたびに直し直しになるため、検査から外す。
+# .markdownlint-cli2.yaml の ignores と同じにする。
+.opencode/agents/
