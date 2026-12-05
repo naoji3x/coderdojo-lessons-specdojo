@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-05T10:19:40Z"
   due_on: "2026-12-17"
+  block_reason: "agent exited with non-zero code: error: authentication failed or timed out"
 ---
 
 # PJR-7DZE .DS_Store を git の管理から外す

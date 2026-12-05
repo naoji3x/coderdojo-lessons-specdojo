@@ -35,3 +35,32 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_7a73b43e33b447a38583f28698619dac
+  ts: "2026-12-05T10:20:49Z"
+  action: start
+  actor: flash-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_6cc448df81a145018f0b02cfbea1cd19
+- v: 1
+  id: reg_4c20e38bf9674d90aa9e4e9aca9cdfad
+  ts: "2026-12-05T10:22:55Z"
+  action: wait
+  actor: flash-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: "agent exited with non-zero code: error: authentication failed or timed out"
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: "agent exited with non-zero code: error: authentication failed or timed out"
+  previous_event_id: reg_7a73b43e33b447a38583f28698619dac

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-7DZE",
+  "run_id": "pjr-7dze-20261205T102046Z-506193a5",
+  "stage": {
+    "role": "executor",
+    "actor": "flash-executor",
+    "status": "failed",
+    "started_at": "2026-12-05T10:22:51.259Z",
+    "completed_at": "2026-12-05T10:22:54.718Z",
+    "exit_code": 1,
+    "attempts": 1
+  },
+  "changes": [],
+  "attempt_changes": [],
+  "diff_summary": {
+    "files_changed": 0,
+    "summary": ".../PJR-7DZE/20261205T102046Z-506193a5/pipeline-state.json     | 10 +++++-----\n 1 file changed, 5 insertions(+), 5 deletions(-)"
+  },
+  "validations": [],
+  "final_message": "",
+  "block_reason": "agent exited with non-zero code: error: authentication failed or timed out",
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-7DZE/20261205T102046Z-506193a5/executor.log",
+      "bytes": 106,
+      "truncated": false
+    }
+  ]
+}
