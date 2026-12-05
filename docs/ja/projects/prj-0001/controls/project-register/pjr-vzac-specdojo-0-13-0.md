@@ -38,22 +38,59 @@ specdojo を 0.9.2 から 0.13.0 に、`@specdojo/docs-lint`・`@specdojo/docs-s
 - 名簿（`.specdojo/agent-members.yaml`）が 0.13.0 でエラーなく読める。
 - `npx specdojo exec validate --project prj-0001` と `npx specdojo catalog validate --project prj-0001` が通る。
 - `npx specdojo register build --project prj-0001` の後に、生成物の差分が出ない。
-- `npm run lint:md` が通る。
+- `npm run lint:md` が通る。（このリポジトリには `lint:md` の script がないため、commit の hook と同じ `npx markdownlint` と `npx prettier --check` を、変えたファイルに流すことで代える）
 - `npx specdojo update --dry-run` で、`lefthook.yml` と `tools/` の 2 ファイル以外に差分が出ない。
 
 ## 4. 作業内容
 
 | No  | 作業                                                                    | 担当                  | 状態 | メモ |
 | --- | ----------------------------------------------------------------------- | --------------------- | ---- | ---- |
-| 1   | `feature/prj-0001/specdojo-0.13.0` を切る                               | specdojo-orchestrator | open | -    |
-| 2   | `exec-defaults.yaml` の agy と Copilot の起動の設定を直す               | specdojo-orchestrator | open | -    |
-| 3   | `npx specdojo@0.13.0 update` で版を上げ、配ったファイルを雛形にそろえる | specdojo-orchestrator | open | -    |
-| 4   | 検証のコマンドを流し、結果を記録する                                    | specdojo-orchestrator | open | -    |
-| 5   | commit し、merge と push を利用者へ引き渡す                             | specdojo-orchestrator | open | -    |
+| 1   | `feature/prj-0001/specdojo-0.13.0` を切る                               | specdojo-orchestrator | done | -    |
+| 2   | `exec-defaults.yaml` の agy と Copilot の起動の設定を直す               | specdojo-orchestrator | done | -    |
+| 3   | `npx specdojo@0.13.0 update` で版を上げ、配ったファイルを雛形にそろえる | specdojo-orchestrator | done | -    |
+| 4   | 検証のコマンドを流し、結果を記録する                                    | specdojo-orchestrator | done | -    |
+| 5   | commit し、merge と push を利用者へ引き渡す                             | specdojo-orchestrator | done | -    |
 
 ## 5. 対応結果
 
--
+オーケストレーターが `feature/prj-0001/specdojo-0.13.0` で実装した。commit は次の 3 件である。
+
+| commit    | 内容                                                                                                       |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| `2a11a8e` | `exec-defaults.yaml` の agy の起動を `specdojo agent launch` の形に、Copilot の起動の引数を今の CLI に直す |
+| `1a37031` | specdojo を 0.13.0 に、docs-lint を 0.6.0 に、docs-site を 0.9.0 に上げ、配ったファイルを雛形にそろえる    |
+| `b998b3d` | 配ったファイルを markdownlint と prettier の対象から外す                                                   |
+
+### 実施内容
+
+- `npx specdojo@0.13.0 update --to 0.13.0 --no-interactive` で版を上げた。配ったファイルは書き換えられないため、`config scaffold --provider <name> --force` を claude・codex・copilot・opencode・antigravity の順に流した。
+- 上書きの前に、手で直したファイルの差分を確かめた。Claude の executor に足していた許可（prettier・markdownlint・slidev）は、0.13.0 の雛形に含まれていた。Claude の 4 つの許可の設定で、消える許可は無かった。`opencode.json`（ollama の設定）と executor の定義は、雛形と同じだった。消えたのは、opencode の定義の先頭の見出しと、オーケストレーターの指示の古い本文だけである。
+- skill 5 つが `.claude/skills/` と `.agents/skills/` に入った。
+- 0.13.0 の雛形の opencode の定義は先頭の見出しがなく（MD041）、許可の設定の JSON 4 つはこのリポジトリの prettier の書式と違った。手で直すと次の `update` で「手で直した」と判定されるため、`.markdownlintignore`・`.markdownlint-cli2.yaml` の `ignores`・`.prettierignore` で検査から外した。
+
+### 確かめた結果
+
+| 完了条件                            | 結果                                                                                                                                   |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 版                                  | `npx specdojo --version` が `0.13.0`。`npm ls` で docs-lint 0.6.0・docs-site 0.9.0                                                     |
+| agy の起動                          | `specdojo agent launch --provider antigravity --role {mode} -- …` になり、`--dangerously-skip-permissions` が無い                      |
+| Copilot の起動                      | `--no-remote`・`--no-remote-export` が無く、`--sync-session=off` がある                                                                |
+| 配ったファイル                      | 40 ファイルが雛形と一致した（`config scaffold --force` をもう一度流しても内容が変わらない）。`lefthook.yml` と `tools/` は変えていない |
+| 名簿の読み込み                      | `exec status` がエラーなく動いた                                                                                                       |
+| `exec validate`・`catalog validate` | 通った                                                                                                                                 |
+| `register build`                    | 流した後に生成物の差分が出なかった                                                                                                     |
+| Markdown の検査                     | 変えたファイルに `npx markdownlint` と `npx prettier --check` を流して通った。commit の hook も通った                                  |
+| `update --dry-run`                  | `lefthook.yml` だけが差分として出た。`.devcontainer/devcontainer.json` は比べられない（コメント付きの JSON）                           |
+
+### 残っている確認
+
+- 統合の後に、変えた起動の設定で `exec run --register` を 1 回流し、動きを確かめる。agy の executor で流せば、戻った agy の確認も兼ねられる。確かめるまで close しない。
+
+### 気づいたこと
+
+- `update` を `--no-interactive` で流した後の配ったファイルの比較は、雛形と違うファイルを違うと示さなかった（版を上げる前の `--dry-run` では 31 ファイルが違うと示した）。本家への起票を検討する。
+- 0.13.0 の雛形の opencode の agent 定義は、雛形のままでは markdownlint の MD041 に当たる。
+- `lefthook.yml` の新しい検査（`evidence-secret-scan` など）と `tools/` の新しいファイルの取り込みは、別の項目で扱う。
 
 ## 6. 関連ドキュメント
 
