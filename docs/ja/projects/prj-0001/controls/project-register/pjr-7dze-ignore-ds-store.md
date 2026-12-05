@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-7dze-ignore-ds-store
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: easy
   owner: DEV
   registered_at: "2026-12-05T10:19:40Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-05T10:55:44Z"
+  conclusion: .gitignore に .DS_Store を足し、git status に出なくなった。agy の neon-executor で exec run が成功し、0.13.0 の統合を確かめた
 ---
 
 # PJR-7DZE .DS_Store を git の管理から外す

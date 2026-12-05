@@ -125,3 +125,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_05b75a340f6241788d5c2336b37bebfa
+- v: 1
+  id: reg_f2fc075077fd488e80740035b0408fa7
+  ts: "2026-12-05T10:55:44Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: オーケストレーターが統合後の差分・git status・git check-ignore で完了条件を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-05"
+    - field: conclusion
+      from: "-"
+      to: .gitignore に .DS_Store を足し、git status に出なくなった。agy の neon-executor で exec run が成功し、0.13.0 の統合を確かめた
+  previous_event_id: reg_5a569b0ba7e9409084bcc8be3e1a49b7
