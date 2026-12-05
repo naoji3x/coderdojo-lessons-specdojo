@@ -191,13 +191,13 @@ members:
     priority: 3
     persona: execution-reporter
     scheduler_strategy: fifo
-  - nickname: flash-executor
-    display_name: Antigravity Flash Executor
+  - nickname: neon-executor
+    display_name: Antigravity Neon Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-medium
+    model: gemini-4-neon-medium
     mode: edit
     stage_role: executor
     capabilities:
@@ -206,13 +206,13 @@ members:
     priority: 4
     persona: task-executor
     scheduler_strategy: critical-first
-  - nickname: flash-high-executor
-    display_name: Antigravity Flash High Executor
+  - nickname: carbon-executor
+    display_name: Antigravity Carbon Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-high
+    model: gemini-4-carbon-high
     mode: edit
     stage_role: executor
     capabilities:
@@ -221,13 +221,13 @@ members:
     priority: 3
     persona: task-executor
     scheduler_strategy: critical-first
-  - nickname: flash-review-executor
-    display_name: Antigravity Flash Review Executor
+  - nickname: neon-review-executor
+    display_name: Antigravity Neon Review Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-medium
+    model: gemini-4-neon-medium
     mode: review
     stage_role: executor
     capabilities:
@@ -236,13 +236,13 @@ members:
     priority: 4
     persona: multi-viewpoint-reviewer
     scheduler_strategy: fifo
-  - nickname: flash-high-review-executor
-    display_name: Antigravity Flash High Review Executor
+  - nickname: carbon-review-executor
+    display_name: Antigravity Carbon Review Executor
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-high
+    model: gemini-4-carbon-medium
     mode: review
     stage_role: executor
     capabilities:
@@ -251,13 +251,13 @@ members:
     priority: 3
     persona: multi-viewpoint-reviewer
     scheduler_strategy: fifo
-  - nickname: flash-reporter
-    display_name: Antigravity Flash Reporter
+  - nickname: hydrogen-reporter
+    display_name: Antigravity Hydrogen Reporter
     email: null
     roles: []
     type: agent
     provider: antigravity
-    model: gemini-3.8-flash-medium
+    model: gemini-4-hydrogen-medium
     stage_role: reporter
     capabilities: []
     proficiency: normal
@@ -330,12 +330,23 @@ aliases:
   - nickname: opencode-reporter
     alias_of: gemma-reporter
   - nickname: agy-executor
-    alias_of: flash-executor
+    alias_of: neon-executor
   - nickname: agy-expert-executor
-    alias_of: flash-high-executor
+    alias_of: carbon-executor
   - nickname: agy-review-executor
-    alias_of: flash-review-executor
+    alias_of: neon-review-executor
   - nickname: agy-expert-review-executor
-    alias_of: flash-high-review-executor
+    alias_of: carbon-review-executor
   - nickname: agy-reporter
-    alias_of: flash-reporter
+    alias_of: hydrogen-reporter
+  # agy が Gemini 3.8 を提供しなくなり、Gemini 4 の member に替えた。旧い名前は過去の記録と手で打つコマンドのために残す。
+  - nickname: flash-executor
+    alias_of: neon-executor
+  - nickname: flash-high-executor
+    alias_of: carbon-executor
+  - nickname: flash-review-executor
+    alias_of: neon-review-executor
+  - nickname: flash-high-review-executor
+    alias_of: carbon-review-executor
+  - nickname: flash-reporter
+    alias_of: hydrogen-reporter
