@@ -60,3 +60,32 @@
       from: "2026-11-30"
       to: "2026-12-17"
   previous_event_id: reg_933edc367b5b4c028788269d680fe8d6
+- v: 1
+  id: reg_6f17ce5c3a954a7e8ca77a5dd2c662d4
+  ts: "2026-12-06T07:03:00Z"
+  action: start
+  actor: sonnet-executor
+  from_status: open
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: open
+      to: in-progress
+  previous_event_id: reg_0bf01b782bed402aade03c6556159b17
+- v: 1
+  id: reg_06661f0013be441b9cce6b8bae51a5a6
+  ts: "2026-12-06T07:05:41Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+  previous_event_id: reg_6f17ce5c3a954a7e8ca77a5dd2c662d4

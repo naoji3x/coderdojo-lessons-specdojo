@@ -7,12 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: waiting
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T10:17:30Z"
   due_on: "2026-12-17"
+  block_reason: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
   derived_from:
     - PJR-A0V0
 ---
