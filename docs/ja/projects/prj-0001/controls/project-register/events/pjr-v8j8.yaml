@@ -89,3 +89,16 @@
       from: "-"
       to: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
   previous_event_id: reg_6f17ce5c3a954a7e8ca77a5dd2c662d4
+- v: 1
+  id: reg_cf3830b92ae94f69b102bca36ac10602
+  ts: "2026-12-06T07:31:27Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: executor がファイルを消せず止まったため、名前の変更を準備の commit で済ませ、完了条件を合わせる
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_06661f0013be441b9cce6b8bae51a5a6

@@ -34,12 +34,13 @@ Slidev の標準どおり各ページの見出しを H1 にそろえ、教材リ
 
 ## 3. 完了条件
 
-- 教材リポジトリ（coderdojo-lessons）の markdownlint の設定で、`courses/**/slides.md` にだけ MD025 を止める。このリポジトリの `.markdownlint-cli2.yaml` と `.markdownlint-slidev.yaml` にならい、基本の設定は `.markdownlint.yaml` から `.markdownlintrc` へ移す（`.markdownlint.yaml` があると `overrides` が効かないため）。
-- スライド以外の Markdown（`lesson-plan.md` など）では MD025 が今までどおり効くことを、H1 を 2 つ持つ一時的なファイルで確かめ、確かめたら消す。
+- 教材リポジトリ（coderdojo-lessons）の markdownlint の設定で、`courses/**/slides.md` にだけ MD025 を止める。基本の設定は準備の commit（`72ff93b`）で既に `.markdownlintrc` へ移してあり、`.markdownlint-cli2.yaml` がそれを読み込んでいる。`.markdownlint-cli2.yaml` に `overrides`（`courses/**/slides.md` に `.markdownlint-slidev.yaml` を当てる）を足し、`.markdownlint-slidev.yaml` を作る。このリポジトリの `.markdownlint-cli2.yaml` と `.markdownlint-slidev.yaml` にならう。ファイルの削除・名前の変更はしない。
+- スライド以外の Markdown（`lesson-plan.md` など）では MD025 が今までどおり効くことを、H1 を 2 つ持つ一時的なファイルで確かめる。一時的なファイルは消す。消せなければ空にして result の申し送りに書く。
 - 第2回（`020-balloon-game/slides.md`）の注釈を `<!-- markdownlint-disable MD003 MD022 -->` だけに戻す。
 - 第3回（`030-music-art/slides.md`）の各ページの題名を H1 にし、ページの中の H3 は H2 にする。`style.css` の H2 向けの指定を H1 へ移し、見出しの大きさ・下線などの見た目を変えない。
 - 第5回（`050-original-project/slides.md`）の H3 の小見出しを H2 にし、MD001 を直す。
 - 第1回・第2回・第4回の、ページの中の H2 の小見出しはそのまま残す。
+- 第1回の `lesson-plan.md` の素の URL を `<...>` で囲み、MD034 を直す。文言は変えない。
 - 教材リポジトリの `docs/guides/slidev-guide.md` に、ページの題名を H1 にする書き方と MD025 の設定を書き、例の `## 今日のめあて` などを H1 に直す。
 - 教材リポジトリで `npx markdownlint-cli2 "courses/**/*.md" "docs/**/*.md"` がエラーなしで通り、変えたファイルが `npx prettier --check` を通る。
 - スライドの文言・ページの順番・部品は変えない。
