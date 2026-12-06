@@ -41,12 +41,8 @@ volume 化（PJR-ACMP）とスライドの見出し（PJR-V8J8）を close し�
   - オーケストレーターの運用メモ `pm-orchestrator-playbook` を作り、`develop` に merge した。
   - PJR-VZAC の「気づいたこと」の誤りを訂正した。
 - 本家の PJR-PCBP（update の比較の見落とし）は、利用側の出力の読み誤りで、不具合ではなかった。本家への回答（reject の依頼と、確認の 4 点）は、利用者が本家のオーケストレーターへ伝える形で渡した。伝わったかは確かめていない。
-- push の残り（2026-12-06 の時点）:
-  - `project/prj-0001/develop` は、PJR-V8J8 の close までの記帳と、この handoff の起票が GitHub より先に進んでいる。
-  - 教材リポジトリの `develop` は push 済み。
-- 手元に、merge 済みのブランチが残っている。利用者が `git branch -d` で消すと伝えてある。
-  - 教材リポジトリ: `feature/prj-0001/markdownlint-rc`
-  - このリポジトリ: `feature/prj-0001/devcontainer-volumes`、`feature/prj-0001/orchestrator-playbook`
+- push とブランチ（2026-12-06 の時点）:
+  - 2 つのリポジトリとも push 済みで、手元の merge 済みの feature ブランチも消した。
 - 本家の同期の worktree（`worktrees/.sync/.../worktree`）に、本家の `node_modules` への symlink を回避策として置いたままである（本家 PJR-3ZT2）。本家で直ったら消す。
 - Claude のログインは 2026-12-10〜12-13 に切れる。それまでに利用者が `claude auth login` で入り直す必要がある。切れると、Claude の executor と reporter が使えなくなる。
 - 止まり方と完了条件の書き方の知見は、運用メモ（`where playbook`）へ移した。

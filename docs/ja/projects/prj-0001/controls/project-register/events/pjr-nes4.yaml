@@ -51,3 +51,16 @@
       from: _TODO_
       to: volume 化（PJR-ACMP）とスライドの見出し（PJR-V8J8）を close した後の引き継ぎ。push の残りと、本家への回答の扱い、回避策の後片付けを伝える
   previous_event_id: reg_74502c360cd74606a69971c6210d8f93
+- v: 1
+  id: reg_130dec52cfae415bbce71e99e08724e4
+  ts: "2026-12-06T13:24:52Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: push とブランチの後片付けが済んだため、注意点を事実に合わせる
+  changes:
+    - field: section
+      from: ""
+      to: 注意点
+  previous_event_id: reg_69b12537a67448f285876d2b7b1d6799
