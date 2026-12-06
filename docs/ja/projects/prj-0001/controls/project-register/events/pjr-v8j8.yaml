@@ -192,3 +192,32 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_38a002d4cf884fb8a5aa261e5c537aaf
+- v: 1
+  id: reg_efc946005fa14776886f910abd365f96
+  ts: "2026-12-06T08:26:13Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+      to: "-"
+  previous_event_id: reg_9e1f15ca17ac475192fe6c70a794f518
+- v: 1
+  id: reg_c1651ca6432b48f18726bce7c0c38552
+  ts: "2026-12-06T08:28:24Z"
+  action: review
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: review
+  reason: ready for review
+  changes:
+    - field: status
+      from: in-progress
+      to: review
+  previous_event_id: reg_efc946005fa14776886f910abd365f96
