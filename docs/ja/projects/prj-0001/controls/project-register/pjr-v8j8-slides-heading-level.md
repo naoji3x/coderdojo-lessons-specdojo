@@ -12,7 +12,7 @@ specdojo:
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T10:17:30Z"
-  due_on: "2026-11-30"
+  due_on: "2026-12-17"
   derived_from:
     - PJR-A0V0
 ---
@@ -25,19 +25,31 @@ Slidev の標準どおり各ページの見出しを H1 にそろえ、教材リ
 
 ## 2. 入力
 
-<!-- 対話で得た前提・制約・委任範囲を記録する。完了・回答の判定条件とは分ける。 -->
-
--
+- 2026-12-06 時点で、MD025 のエラーは第1回 19 件・第4回 22 件・第5回 19 件（ほかに第5回の MD001 が 2 件）。第2回はファイル内の注釈で MD025 を止めており、第3回は各ページの題名を H2 にして style.css で大きさを保っている。
+- 手本の sample（lsd-slidev-sample.md）は各ページの題名を H1 にしている。rulebook の 6.8 は、slides.md の注釈で MD003・MD022 以外を止めないとしている。
+- 教材リポジトリには markdownlint の commit hook がなく、エラーは VS Code にだけ出ている。
+- Slidev の画像の書き出しは実行の環境で失敗した前例がある（PJR-A0V0）ため、見た目の確認は利用者が行う。
+- この run は、PJR-ACMP（worktree の volume 化）の作り直した後の確認を兼ねる。
 
 ## 3. 完了条件
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- 教材リポジトリ（coderdojo-lessons）の markdownlint の設定で、`courses/**/slides.md` にだけ MD025 を止める。このリポジトリの `.markdownlint-cli2.yaml` と `.markdownlint-slidev.yaml` にならい、基本の設定は `.markdownlint.yaml` から `.markdownlintrc` へ移す（`.markdownlint.yaml` があると `overrides` が効かないため）。
+- スライド以外の Markdown（`lesson-plan.md` など）では MD025 が今までどおり効くことを、H1 を 2 つ持つ一時的なファイルで確かめ、確かめたら消す。
+- 第2回（`020-balloon-game/slides.md`）の注釈を `<!-- markdownlint-disable MD003 MD022 -->` だけに戻す。
+- 第3回（`030-music-art/slides.md`）の各ページの題名を H1 にし、ページの中の H3 は H2 にする。`style.css` の H2 向けの指定を H1 へ移し、見出しの大きさ・下線などの見た目を変えない。
+- 第5回（`050-original-project/slides.md`）の H3 の小見出しを H2 にし、MD001 を直す。
+- 第1回・第2回・第4回の、ページの中の H2 の小見出しはそのまま残す。
+- 教材リポジトリの `docs/guides/slidev-guide.md` に、ページの題名を H1 にする書き方と MD025 の設定を書き、例の `## 今日のめあて` などを H1 に直す。
+- 教材リポジトリで `npx markdownlint-cli2 "courses/**/*.md" "docs/**/*.md"` がエラーなしで通り、変えたファイルが `npx prettier --check` を通る。
+- スライドの文言・ページの順番・部品は変えない。
+- 見た目の確認は、利用者が `npx slidev` で第3回と第5回を開いて行う。agent には画像の書き出しを求めない。
 
 ## 4. 作業内容
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+| No  | 作業                           | 担当  | 状態 | メモ |
+| --- | ------------------------------ | ----- | ---- | ---- |
+| 1   | 設定・スライド・ガイドを直す   | DEV   | open | -    |
+| 2   | 第3回・第5回の見た目を確かめる | indie | open | -    |
 
 ## 5. 対応結果
 
