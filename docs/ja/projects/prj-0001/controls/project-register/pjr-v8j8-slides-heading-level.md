@@ -7,13 +7,12 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: waiting
+  item_status: review
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T10:17:30Z"
   due_on: "2026-12-17"
-  block_reason: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
   derived_from:
     - PJR-A0V0
 ---
@@ -60,14 +59,18 @@ Slidev の標準どおり各ページの見出しを H1 にそろえ、教材リ
 
 ## 4. 作業内容
 
-| No  | 作業                           | 担当  | 状態 | メモ |
-| --- | ------------------------------ | ----- | ---- | ---- |
-| 1   | 設定・スライド・ガイドを直す   | DEV   | open | -    |
-| 2   | 第3回・第5回の見た目を確かめる | indie | open | -    |
+| No  | 作業                           | 担当  | 状態 | メモ                                                         |
+| --- | ------------------------------ | ----- | ---- | ------------------------------------------------------------ |
+| 1   | 設定・スライド・ガイドを直す   | DEV   | done | 教材リポジトリで lint・prettier が通ることを確認した         |
+| 2   | 第3回・第5回の見た目を確かめる | indie | open | 利用者が `npx slidev` で確認する（画像の書き出しは行わない） |
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- `.markdownlint-cli2.yaml` に `overrides` を足し、`.markdownlint-slidev.yaml`（`MD025: false` のみ）を新規作成した。
+- 第2回の注釈を `MD003 MD022` だけに戻し、第3回のページ題名を H1・ページ内の H3 を H2 にして `style.css` の H2 向け指定を H1 へ移した。第5回の H3 小見出しは H2 にした。
+- 第1回 `lesson-plan.md` の素の URL を `<...>` で囲み、`docs/guides/slidev-guide.md` に H1 の書き方と MD025 の設定を追記した。
+- `npx markdownlint-cli2 "courses/**/*.md" "docs/**/*.md"` は 0 件、変更ファイルは prettier を通った。
+- 残課題: 第3回・第5回の見た目の確認は利用者が行う。第3回は Slidev 既定の H1 の余白・下線などが H2 と違う可能性がある。`lesson-plan.md` で MD025 が効くことの確認は close 前にオーケストレーターが行う。
 
 ## 6. 関連ドキュメント
 

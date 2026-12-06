@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-V8J8",
+  "run_id": "pjr-v8j8-20261206T082610Z-944f541b",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-06T08:26:35.355Z",
+    "completed_at": "2026-12-06T08:28:15.349Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-v8j8-slides-heading-level.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:.markdownlint-cli2.yaml",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/010-chase-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/style.css",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/050-original-project/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:docs/guides/slidev-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:.markdownlint-slidev.yaml",
+      "status": "??"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-v8j8-slides-heading-level.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:.markdownlint-cli2.yaml",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/010-chase-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/style.css",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/050-original-project/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:docs/guides/slidev-guide.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:.markdownlint-slidev.yaml",
+      "status": "??"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 9,
+    "summary": ".../project-register/pjr-v8j8-slides-heading-level.md      | 14 +++++++++-----\n .../PJR-V8J8/20261206T082610Z-944f541b/pipeline-state.json | 10 +++++-----\n 2 files changed, 14 insertions(+), 10 deletions(-)\n[coderdojo-lessons]\n.markdownlint-cli2.yaml                            |  7 +++\n .../lessons/010-chase-game/lesson-plan.md          |  2 +-\n .../lessons/020-balloon-game/slides.md             |  2 +-\n .../scratch-basic/lessons/030-music-art/slides.md  | 52 +++++++++++-----------\n .../scratch-basic/lessons/030-music-art/style.css  | 16 +++----\n .../lessons/050-original-project/slides.md         |  8 ++--\n docs/guides/slidev-guide.md                        |  8 +++-\n 7 files changed, 53 insertions(+), 42 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 \"courses/**/*.md\" \"docs/**/*.md\" (coderdojo-lessons)",
+      "status": "passed",
+      "summary": "0 issues in 17 files"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check (changed files in coderdojo-lessons)",
+      "status": "passed",
+      "summary": "All matched files use Prettier code style"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 docs/ja/projects/prj-0001/controls/project-register/pjr-v8j8-slides-heading-level.md",
+      "status": "passed",
+      "summary": "0 issues"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-v8j8-slides-heading-level.md",
+      "status": "passed",
+      "summary": "formatted"
+    }
+  ],
+  "local_config_overrides": [
+    {
+      "external": "specdojo",
+      "kind": "external-added",
+      "path": "../specdojo"
+    }
+  ],
+  "final_message": "教材リポジトリの markdownlint 設定（overrides と .markdownlint-slidev.yaml）、第2・3・5回のスライド、第3回の style.css、第1回の lesson-plan.md、slidev-guide.md を直した。lint は 0 件、prettier も通った。第3回・第5回の見た目の確認は利用者が行う。",
+  "completion_status": "complete",
+  "handoff": [
+    "第3回・第5回の見た目は利用者が `npx slidev` で確認する。第3回は Slidev 既定の H1 の余白・下線などが H2 と違う可能性がある。",
+    "`lesson-plan.md` で MD025 が今までどおり効くことは、close の前にオーケストレーターが確かめる。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V8J8/20261206T082610Z-944f541b/executor.log",
+      "bytes": 3447,
+      "truncated": false
+    },
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-V8J8/20261206T082610Z-944f541b/reporter-attempt-1.stderr.log",
+      "bytes": 211,
+      "truncated": false
+    }
+  ]
+}
