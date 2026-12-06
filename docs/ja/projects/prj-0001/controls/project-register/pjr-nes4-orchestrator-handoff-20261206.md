@@ -7,11 +7,13 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-06T13:22:44Z"
   due_on: null
+  completed_at: "2026-12-06T13:26:29Z"
+  conclusion: 次のセッションのオーケストレーターが受け取った
 ---
 
 # PJR-NES4 オーケストレーターの引き継ぎ（2026-12-06、volume 化とスライドの見出しの後）

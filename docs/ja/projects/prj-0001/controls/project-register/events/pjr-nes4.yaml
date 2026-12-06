@@ -64,3 +64,22 @@
       from: ""
       to: 注意点
   previous_event_id: reg_69b12537a67448f285876d2b7b1d6799
+- v: 1
+  id: reg_8d3f6f39e6264c1db1d9b64e860cf94e
+  ts: "2026-12-06T13:26:29Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: セッション開始時に引き継ぎと運用メモを読んだ
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: 次のセッションのオーケストレーターが受け取った
+  previous_event_id: reg_130dec52cfae415bbce71e99e08724e4
