@@ -18,11 +18,12 @@ specdojo:
 
 ## 1. 引き継ぎ元と先
 
-_TODO_: どのセッション・どの LLM から、誰へ引き継ぐかを記載する。
+volume 化（PJR-ACMP）とスライドの見出し（PJR-V8J8）を close した後の引き継ぎ。push の残りと、本家への回答の扱い、回避策の後片付けを伝える
 
 ## 2. 有効な承認の範囲
 
-_TODO_: 夜の間に close してよい条件、使わない agent など、引き継ぎ先が従う承認の範囲を記載する。長く効くものは playbook や個票の入力へ移す。ない場合は `-` とする。
+- 利用者から先に受けている承認はない。状態やファイルを変える操作は、本体の決まりどおり、その都度承認を得る。
+- push は `guarded-push` で行える。このセッションでは利用者が手で push していた。
 
 ## 3. 進行中
 
@@ -34,7 +35,21 @@ _TODO_: 夜の間に close してよい条件、使わない agent など、引�
 
 ## 5. 注意点
 
-_TODO_: 会話の中で気づいたことを記載する。決まりになるものは playbook へ移す。ない場合は `-` とする。
+- このセッションで済んだこと:
+  - PJR-ACMP（Dev Container の volume 化）を close した。
+  - PJR-V8J8（スライドの見出しの H1 化と教材の markdownlint）を close した。
+  - オーケストレーターの運用メモ `pm-orchestrator-playbook` を作り、`develop` に merge した。
+  - PJR-VZAC の「気づいたこと」の誤りを訂正した。
+- 本家の PJR-PCBP（update の比較の見落とし）は、利用側の出力の読み誤りで、不具合ではなかった。本家への回答（reject の依頼と、確認の 4 点）は、利用者が本家のオーケストレーターへ伝える形で渡した。伝わったかは確かめていない。
+- push の残り（2026-12-06 の時点）:
+  - `project/prj-0001/develop` は、PJR-V8J8 の close までの記帳と、この handoff の起票が GitHub より先に進んでいる。
+  - 教材リポジトリの `develop` は push 済み。
+- 手元に、merge 済みのブランチが残っている。利用者が `git branch -d` で消すと伝えてある。
+  - 教材リポジトリ: `feature/prj-0001/markdownlint-rc`
+  - このリポジトリ: `feature/prj-0001/devcontainer-volumes`、`feature/prj-0001/orchestrator-playbook`
+- 本家の同期の worktree（`worktrees/.sync/.../worktree`）に、本家の `node_modules` への symlink を回避策として置いたままである（本家 PJR-3ZT2）。本家で直ったら消す。
+- Claude のログインは 2026-12-10〜12-13 に切れる。それまでに利用者が `claude auth login` で入り直す必要がある。切れると、Claude の executor と reporter が使えなくなる。
+- 止まり方と完了条件の書き方の知見は、運用メモ（`where playbook`）へ移した。
 
 ## 6. 関連ドキュメント
 

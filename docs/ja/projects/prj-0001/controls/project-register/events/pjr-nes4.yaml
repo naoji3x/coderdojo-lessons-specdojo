@@ -29,3 +29,25 @@
     - field: registered
       from: ""
       to: "2026-12-06"
+- v: 1
+  id: reg_69b12537a67448f285876d2b7b1d6799
+  ts: "2026-12-06T13:23:00Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: 引き継ぎの中身を書く
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+    - field: section
+      from: ""
+      to: 注意点
+    - field: description
+      from: _TODO_
+      to: volume 化（PJR-ACMP）とスライドの見出し（PJR-V8J8）を close した後の引き継ぎ。push の残りと、本家への回答の扱い、回避策の後片付けを伝える
+  previous_event_id: reg_74502c360cd74606a69971c6210d8f93
