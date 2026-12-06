@@ -134,3 +134,16 @@
       from: "-"
       to: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
   previous_event_id: reg_0248835cac92477bb0f3ee13a5fbf584
+- v: 1
+  id: reg_45ae37d4b7714beb8252c6cf66e03e09
+  ts: "2026-12-06T08:05:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: executor が overrides に読まれない鍵を使って止まったため、書き方を完了条件に足す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_4c82ebaea9a2419ca53f426d98da80cf
