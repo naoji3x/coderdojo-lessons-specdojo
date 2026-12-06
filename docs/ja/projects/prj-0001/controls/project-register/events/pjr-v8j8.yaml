@@ -221,3 +221,22 @@
       from: in-progress
       to: review
   previous_event_id: reg_efc946005fa14776886f910abd365f96
+- v: 1
+  id: reg_f803231c3371476185138a8652b1e9bb
+  ts: "2026-12-06T13:18:37Z"
+  action: close
+  actor: indie
+  from_status: review
+  to_status: done
+  reason: 利用者が第3回・第5回の見た目を確かめ、オーケストレーターが lint と MD025 の当たり方を確かめた
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: スライドの各ページの題名を H1 にそろえ、slides.md にだけ MD025 を止める設定にした。教材の lint は 0 件になり、見出しの見た目も問題なかった
+  previous_event_id: reg_c1651ca6432b48f18726bce7c0c38552

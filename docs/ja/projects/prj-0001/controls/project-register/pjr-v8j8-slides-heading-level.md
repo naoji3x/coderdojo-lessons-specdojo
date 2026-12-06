@@ -7,12 +7,14 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-11-15T10:17:30Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T13:18:37Z"
+  conclusion: スライドの各ページの題名を H1 にそろえ、slides.md にだけ MD025 を止める設定にした。教材の lint は 0 件になり、見出しの見た目も問題なかった
   derived_from:
     - PJR-A0V0
 ---
