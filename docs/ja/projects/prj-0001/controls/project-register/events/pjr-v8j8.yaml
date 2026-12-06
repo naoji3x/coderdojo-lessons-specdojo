@@ -102,3 +102,35 @@
       from: ""
       to: 完了条件
   previous_event_id: reg_06661f0013be441b9cce6b8bae51a5a6
+- v: 1
+  id: reg_0248835cac92477bb0f3ee13a5fbf584
+  ts: "2026-12-06T07:55:12Z"
+  action: start
+  actor: sonnet-executor
+  from_status: waiting
+  to_status: in-progress
+  reason: work started
+  changes:
+    - field: status
+      from: waiting
+      to: in-progress
+    - field: block_reason
+      from: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+      to: "-"
+  previous_event_id: reg_cf3830b92ae94f69b102bca36ac10602
+- v: 1
+  id: reg_4c82ebaea9a2419ca53f426d98da80cf
+  ts: "2026-12-06T08:00:47Z"
+  action: wait
+  actor: sonnet-executor
+  from_status: in-progress
+  to_status: waiting
+  reason: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+  changes:
+    - field: status
+      from: in-progress
+      to: waiting
+    - field: block_reason
+      from: "-"
+      to: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
+  previous_event_id: reg_0248835cac92477bb0f3ee13a5fbf584
