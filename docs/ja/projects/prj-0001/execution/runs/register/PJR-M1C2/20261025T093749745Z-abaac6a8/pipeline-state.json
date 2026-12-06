@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-M1C2",
+  "run_id": "20261025T093749745Z-abaac6a8",
+  "updated_at": "2026-10-25T09:47:38.661Z",
+  "stages": {
+    "executor": {
+      "status": "blocked",
+      "actor": "sol-executor",
+      "attempts": 1,
+      "started_at": "2026-10-25T09:39:28.394Z",
+      "completed_at": "2026-10-25T09:47:38.661Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-M1C2/20261025T093749745Z-abaac6a8/evidence.json"
+    },
+    "reporter": {
+      "status": "pending",
+      "actor": "flash-reporter",
+      "attempts": 0,
+      "started_at": null,
+      "completed_at": null,
+      "artifact_ref": null
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-M1C2/20261025T122622721Z-76d12c59/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-M1C2/20261025T122622721Z-76d12c59/result.md"
+  }
+}
