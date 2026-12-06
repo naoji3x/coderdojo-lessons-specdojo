@@ -46,7 +46,7 @@ specdojo:
 | --- | --------------------------------------------------- | --------------------- | ---- | ---- |
 | 1   | `devcontainer.json` の `mounts` に volume を足す    | specdojo-orchestrator | done | -    |
 | 2   | `post-create.sh` に volume の処理と `npm ci` を足す | specdojo-orchestrator | done | -    |
-| 3   | コンテナを作り直して確かめる                        | indie                 | open | -    |
+| 3   | コンテナを作り直して確かめる                        | indie                 | done | -    |
 
 ## 5. 対応結果
 
@@ -66,9 +66,16 @@ specdojo:
 | `mounts` の 3 つの volume                    | コメントを除いて JSON として読み、10 個の volume に 3 つが入っていることを確かめた                      |
 | `post-create.sh` の volume の処理と `npm ci` | 足した 2 つの部分が、scratchpad で生成した 0.13.0 の雛形と一字一句同じであることを確かめた              |
 | 構文                                         | `bash -n .devcontainer/post-create.sh` が通った。`devcontainer.json` はコメント付きの JSON として読めた |
-| 作り直した後の確認                           | 未。利用者が作り直してから確かめる                                                                      |
+| 作り直した後の確認                           | 利用者が 2026-12-06 に作り直し、オーケストレーターが下の「作り直した後の確認」のとおり確かめた          |
 
 作り直しても隠れる worktree が無いことも確かめた（`git worktree list` は主の作業ツリーだけ）。`coderdojo-lessons-specdojo-worktrees/prj-0001-PJR-17X8` は 10 月の run の残りで、git の worktree ではない。
+
+### 作り直した後の確認
+
+- `df -h` で、`node_modules`・`coderdojo-lessons-specdojo-worktrees`・`~/.gemini` が、ホストの `/run/host_mark` ではなく volume（`/dev/vda1`）の上にあることを確かめた。3 つとも持ち主は `node` だった。
+- 空の volume に `npm ci` が流れ、`node_modules/.package-lock.json` ができていた。`npx specdojo --version` は `0.13.0` を返した。`gc.worktreePruneExpire` は `never` だった。Playwright の Chromium も入っていた。
+- 利用者が `agy` にログインし直し、ログインの情報が `~/.gemini/antigravity-cli`（volume）に入ったことを確かめた。
+- PJR-V8J8 の `exec run --register --worktree` で、worktree が `coderdojo-lessons-specdojo-worktrees/prj-0001-PJR-V8J8/` の volume の上に作られた。2 段（`sonnet-executor` と `sonnet-reporter`）の run が統合まで成功した（本体 `51ffdbd`、教材リポジトリ `8e2dd0b`）。それまでの run が止まったのは、完了条件と実行の指定の誤りによるもので、volume とは関係しない。
 
 ### 作り直した後の注意
 
