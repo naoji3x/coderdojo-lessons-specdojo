@@ -2,17 +2,19 @@
 specdojo:
   id: prj-0001:pjr-acmp-devcontainer-volumes
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   difficulty: medium
   owner: DEV
   registered_at: "2026-12-05T10:19:44Z"
   due_on: "2026-12-17"
+  completed_at: "2026-12-06T08:29:14Z"
+  conclusion: worktree・node_modules・~/.gemini を volume に置き、作り直した後に volume の上での exec run の統合まで確かめた
 ---
 
 # PJR-ACMP Dev Container の worktree と node_modules を volume に置く

@@ -35,3 +35,22 @@
     - field: due
       from: ""
       to: "2026-12-17"
+- v: 1
+  id: reg_734e564f201d426e9295bf45c83ff98f
+  ts: "2026-12-06T08:29:14Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: オーケストレーターが feature ブランチで実装し、利用者の作り直しの後に完了条件を実物で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-06"
+    - field: conclusion
+      from: "-"
+      to: worktree・node_modules・~/.gemini を volume に置き、作り直した後に volume の上での exec run の統合まで確かめた
+  previous_event_id: reg_d30016c28b8a4dd195775c564d17d6a0
