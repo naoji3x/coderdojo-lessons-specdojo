@@ -4,14 +4,13 @@ specdojo:
   type: exec-result
   task_id: PJR-V8J8
   mode: edit
-  status: blocked
+  status: superseded
   project_id: prj-0001
   origin: register
   plan_ref: runs/register/PJR-V8J8/20261206T075509Z-12fde7a6/plan.md
   started_at: "2026-12-06T07:55:11.789Z"
-  completed_at: "2026-12-06T08:00:46.694Z"
+  completed_at: "2026-12-06T08:05:15.416Z"
   agent: sonnet-executor
-  block_reason: "agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)"
 ---
 
 # Edit Result
