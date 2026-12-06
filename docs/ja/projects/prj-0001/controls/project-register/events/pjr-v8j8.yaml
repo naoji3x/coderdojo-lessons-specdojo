@@ -179,3 +179,16 @@
       from: "-"
       to: agent exited 0 but result is incomplete or its frontmatter differs from the scaffold (treated as blocked)
   previous_event_id: reg_01f9368542004dfeba641fbaf96e874d
+- v: 1
+  id: reg_9e1f15ca17ac475192fe6c70a794f518
+  ts: "2026-12-06T08:26:06Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: waiting
+  to_status: waiting
+  reason: executor が消せない一時的なファイルが統合に混ざらないよう、MD025 の確認を close の前の確認へ移す
+  changes:
+    - field: section
+      from: ""
+      to: 完了条件
+  previous_event_id: reg_38a002d4cf884fb8a5aa261e5c537aaf

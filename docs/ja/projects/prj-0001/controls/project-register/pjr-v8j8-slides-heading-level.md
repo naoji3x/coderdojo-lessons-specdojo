@@ -47,7 +47,7 @@ Slidev の標準どおり各ページの見出しを H1 にそろえ、教材リ
     ```
 
   - `.markdownlint-slidev.yaml` には `MD025: false` だけを書き、`extends` は書かない。基本の設定とは `combine: merge` で合わさる。
-- スライド以外の Markdown（`lesson-plan.md` など）では MD025 が今までどおり効くことを、H1 を 2 つ持つ一時的なファイルで確かめる。一時的なファイルは消す。消せなければ空にして result の申し送りに書く。
+- スライド以外の Markdown（`lesson-plan.md` など）で MD025 が今までどおり効くことは、close の前にオーケストレーターが確かめる。executor はファイルを消せず統合に混ざるため、一時的なファイルを作らない。作業用のスクリプトなども作らない。
 - 第2回（`020-balloon-game/slides.md`）の注釈を `<!-- markdownlint-disable MD003 MD022 -->` だけに戻す。
 - 第3回（`030-music-art/slides.md`）の各ページの題名を H1 にし、ページの中の H3 は H2 にする。`style.css` の H2 向けの指定を H1 へ移し、見出しの大きさ・下線などの見た目を変えない。
 - 第5回（`050-original-project/slides.md`）の H3 の小見出しを H2 にし、MD001 を直す。
