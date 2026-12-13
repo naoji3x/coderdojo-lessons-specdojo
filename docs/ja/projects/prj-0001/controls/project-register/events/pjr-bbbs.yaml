@@ -61,3 +61,22 @@
       from: ""
       to: 作業内容
   previous_event_id: reg_fd89724ecc094b8e9970fea243af5d62
+- v: 1
+  id: reg_45958b6dfede4a9dbdb6e9aadf17affa
+  ts: "2026-12-13T05:10:02Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: done
+  reason: オーケストレーターが移行し、dry-run・validate・dashboard で確かめた
+  changes:
+    - field: status
+      from: open
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-13"
+    - field: conclusion
+      from: "-"
+      to: 5092a73 で実行記録を 0.15.0 の置き場と名前へ移し終えた
+  previous_event_id: reg_01c4496ec4cb4baa9931d0e631d74b8d

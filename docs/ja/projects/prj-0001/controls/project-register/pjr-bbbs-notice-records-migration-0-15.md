@@ -7,9 +7,11 @@ specdojo:
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: open
+  item_status: done
   priority: medium
   registered_at: "2026-12-13T05:07:38Z"
+  completed_at: "2026-12-13T05:10:02Z"
+  conclusion: 5092a73 で実行記録を 0.15.0 の置き場と名前へ移し終えた
 ---
 
 # PJR-BBBS 実行記録を 0.15.0 の置き場と名前へ移す
