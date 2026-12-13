@@ -36,7 +36,7 @@
     "prettier-plugin-slidev": "^1.0.5",
     "scratchblocks": "^3.7.1",
     "slidev-theme-neversink": "^0.4.1",
-    "specdojo": "^0.17.0"
+    "specdojo": "^0.17.1"
   },
   "dependencies": {
     "@specdojo/docs-lint": "^0.7.1",
