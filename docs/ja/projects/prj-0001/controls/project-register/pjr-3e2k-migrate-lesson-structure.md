@@ -58,7 +58,7 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 | 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                  | executor              | done | 5本のリンクを差し替えた                                                              |
 | 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す          | executor              | done | 時間配分の見直しは 5.4                                                               |
 | 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | open | 保護された設定のため executor は触れない。教材の feature ブランチで行う              |
-| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | open | executor は削除しない。No.2 の結果を indie が確かめた後に、準備の commit で行う      |
+| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み      |
 | 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24 |
 | 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | orchestrator による close の前の確認。executor が確かめた範囲は 5.4                  |
 
