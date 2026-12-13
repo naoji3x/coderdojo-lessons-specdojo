@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_cf755ab6ff6441aeb73875b2c40a7d06
+  ts: "2026-12-13T07:26:42Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 040 の完成見本 projects/example.sb3 を作る
+    - field: description
+      from: ""
+      to: 040-ai-rps の授業で先生がデモに使う完成見本を作り、courses/scratch-basic/lessons/040-ai-rps/projects/example.sb3 に置く
+    - field: input
+      from: ""
+      to: "[\"040 は開始用を作らず、先生が完成見本でデモを見せた後、児童が初期状態から画像学習と判定を作る流れにする（PJR-3E2K、2026-12-13、indie）\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-13"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: "[\"PJR-3E2K\"]"
