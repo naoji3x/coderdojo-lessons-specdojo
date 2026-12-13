@@ -2,16 +2,18 @@
 specdojo:
   id: prj-0001:pjr-2hqf-orchestrator-handoff-20261213
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: handoff
-  item_status: open
+  item_status: done
   priority: medium
   owner: specdojo-orchestrator
   registered_at: "2026-12-13T06:38:52Z"
   due_on: null
+  completed_at: "2026-12-13T07:09:16Z"
+  conclusion: 次のセッションのオーケストレーターが受け取った
 ---
 
 # PJR-2HQF オーケストレーターの引き継ぎ（2026-12-13、specdojo 0.17.0 への版上げと本家の分割への対応の後）
