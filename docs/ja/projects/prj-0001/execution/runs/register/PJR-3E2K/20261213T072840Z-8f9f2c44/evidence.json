@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3E2K",
+  "run_id": "PJR-3E2K-20261213T072840Z-8f9f2c44",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-13T07:30:40.643Z",
+    "completed_at": "2026-12-13T07:35:27.101Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/course-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/010-chase-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/050-original-project/lesson-plan.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/course-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/010-chase-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/050-original-project/lesson-plan.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 8,
+    "summary": ".../pjr-3e2k-migrate-lesson-structure.md           | 54 +++++++++++++++++-----\n .../20261213T072840Z-8f9f2c44/pipeline-state.json  | 10 ++--\n 2 files changed, 48 insertions(+), 16 deletions(-)\n[coderdojo-lessons]\ncourses/scratch-basic/course-plan.md               | 25 +++++---\n .../lessons/010-chase-game/lesson-plan.md          |  5 +-\n .../lessons/020-balloon-game/lesson-plan.md        | 20 +++----\n .../lessons/030-music-art/lesson-plan.md           |  2 +-\n .../lessons/040-ai-rps/lesson-plan.md              | 70 ++++++++++------------\n courses/scratch-basic/lessons/040-ai-rps/slides.md | 22 +++----\n .../lessons/050-original-project/lesson-plan.md    |  9 ++-\n 7 files changed, 76 insertions(+), 77 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 \"courses/**/*.md\" \"docs/**/*.md\"",
+      "status": "passed",
+      "summary": "coderdojo-lessons で実行し、17ファイル・指摘0件。`markdownlint-cli2` は依存に無く、npx が取得して実行した。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check courses/scratch-basic/course-plan.md courses/scratch-basic/lessons/*/lesson-plan.md courses/scratch-basic/lessons/040-ai-rps/slides.md",
+      "status": "passed",
+      "summary": "coderdojo-lessons の変更ファイルはすべて整形済み。"
+    },
+    {
+      "source": "executor",
+      "command": "npx slidev build",
+      "status": "passed",
+      "summary": "`courses/scratch-basic/lessons/040-ai-rps` でビルドに成功した。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --write docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "passed",
+      "summary": "個票を整形した。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "passed",
+      "summary": "指摘なし。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate --project prj-0001",
+      "status": "passed",
+      "summary": "`dct-scratch-lessons.yaml` と `dct-index.yaml` が OK。"
+    },
+    {
+      "source": "executor",
+      "command": "node tools/check-slidev-files.mjs docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "requires_human",
+      "summary": "sandbox の権限承認が必要で実行できなかった。pre-commit で確認する。個票は Slidev のデッキではない。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行対象なし。",
+      "reason": "project リポジトリの `package.json` に `validate:history-links` script が無い。"
+    }
+  ],
+  "local_config_overrides": [
+    {
+      "external": "specdojo",
+      "kind": "external-added",
+      "path": "../specdojo-specdojo"
+    }
+  ],
+  "final_message": "executor 担当の作業内容 No.2〜4 を完了した。`coderdojo-lessons:courses/scratch-basic/course-plan.md` のリンクと第4回の方針を直し、旧設計の必要な内容を各回の指導案へ移し、第4回の指導案とスライドを児童が初期状態から作る流れにした。個票には回ごとの判断と確認事項 No.3・No.5・No.6 の結論を書いた。変更ファイル: `coderdojo-lessons:courses/scratch-basic/course-plan.md`、`coderdojo-lessons:courses/scratch-basic/lessons/010-chase-game/lesson-plan.md`、`coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md`、`coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/lesson-plan.md`、`coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md`、`coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/slides.md`、`coderdojo-lessons:courses/scratch-basic/lessons/050-original-project/lesson-plan.md`、`docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md`。",
+  "completion_status": "complete",
+  "handoff": [
+    "indie が個票 5.2 の回ごとの判断を確かめた後に、orchestrator が `docs/course-design/` を削除する（作業内容 No.6）。それまで完了条件の「`docs/course-design/` が無い」は満たされない。",
+    "orchestrator が Marp の撤去（No.5）と close の前の確認（No.8）を行う。executor の `slidev build` は第4回だけなので、他の4回のビルドは No.8 で確かめる。",
+    "_ASSUMPTION_: 第4回の基本制作は、拡張の追加5分・画像学習10分（旧13分）・じゃんけん作り15分（旧12分）にした。45分で収まるかは未検証で、BA が PJR-KFA1 の完成見本作成に合わせて確かめる。",
+    "_ASSUMPTION_: 第4回の相手は最初からいる猫とし、手は1〜3の数で表示する。手の絵と「勝敗」の変数は使わない。PJR-KFA1 の `example.sb3` はこの前提と合わせる。",
+    "_ASSUMPTION_: 第2回の `example.sb3` は標準完成形の見本とした。第3回の2つの見本がどの段階まで含むかは指導案で断定していないため、BA が中身を確かめる。",
+    "scratch の作業ファイル `tmp/edit_lessons.py` は削除済み。第4回の `slidev build` で出た `dist/` と `node_modules/.slidev/` は `.gitignore` の対象で、commit されない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T072840Z-8f9f2c44/executor.log",
+      "bytes": 5347,
+      "truncated": false
+    }
+  ]
+}
