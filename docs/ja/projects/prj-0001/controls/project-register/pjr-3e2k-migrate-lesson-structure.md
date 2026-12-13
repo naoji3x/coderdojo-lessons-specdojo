@@ -47,6 +47,8 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 - 教材リポジトリで `npx markdownlint-cli2 "courses/**/*.md" "docs/**/*.md"` と、変えたファイルへの `npx prettier --check` がエラーなく通る。5 回分のどのデッキも、活動ディレクトリで `npx slidev build` が失敗しない。
 - executor はファイルの削除・名前の変更をしない。削除と名前の変更は、オーケストレーターが準備の commit で行う。
 
+- この run で executor が行うのは作業内容の No.2〜4 だけである。Marp の撤去（No.5）、`docs/course-design/` の削除（No.6）、todo の起票（No.7）、close の前の確認（No.8）はオーケストレーターが行う。executor は `package.json`・`.vscode/` などの保護された設定に触れない。
+
 ## 4. 作業内容
 
 | No  | 作業                                                                                             | 担当                  | 状態 | メモ                                                                                 |
