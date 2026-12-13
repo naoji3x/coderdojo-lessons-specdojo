@@ -28,21 +28,43 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 - 授業で使う Scratch 環境で確かめたブロックの名前・配置と、開始用プロジェクトの初期状態を指導案へ反映する。
 - どの階層の `node_modules/` と `dist/` も `.gitignore` で除外する対応は、試作の中で済ませた（coderdojo-lessons の commit `0bca5fa`）。
 
-## 2. 完了条件
+## 2. 入力
 
-- _TODO_: 完了と判断できる具体的な条件を記載する。
+- PJR-M5SC の確認事項の扱い: 古い docs/course-design/ は、新しい指導案に足りない内容を確かめてから消し、course-plan のリンクを新しい lesson-plan.md へ向ける。Marp の撤去はこの項目で行う。指導案の `_TODO_` と ScratchBlocks.vue の共有は別の todo にする。素材の出典は、外部の素材を初めて入れるときに ATTRIBUTION.md を作る（2026-12-13、indie）
+- 今ある .sb3 はすべて完成見本で、児童は Scratch の初期状態から作るため、開始用（starter.sb3）は作らない。完成見本は各回の projects/ に `example*.sb3` の名前で置く（2026-12-13、indie）
+- 020 の balloon-game-full.sb3 は、発展の課題まで入った版である（2026-12-13、indie）
+- 040 は開始用を作らない。学習データが作った人の手や環境に左右されるため、先生が projects/example.sb3 でデモを見せ、児童は初期状態から画像学習とじゃんけんの判定を作る流れ（案 A）にする（2026-12-13、indie）
 
-## 3. 作業内容
+## 3. 完了条件
 
-| No  | 作業   | 担当   | 状態 | メモ |
-| --- | ------ | ------ | ---- | ---- |
-| 1   | _TODO_ | _TODO_ | open | -    |
+- 教材リポジトリ（coderdojo-lessons）の `courses/scratch-basic/course-plan.md` で、各回へのリンクが `lessons/<NNN>-<topic>/lesson-plan.md` を指している。`grep -rn "docs/course-design" --include='*.md' --exclude-dir=node_modules .` の結果が 0 件である。
+- 古い各回の設計（`docs/course-design/010〜050-*.md`）にあって、新しい `lesson-plan.md` に無い内容を回ごとに洗い出し、移したか要らないと判断したかが、この個票の対応結果に書かれている。そのうえで `docs/course-design/` が無い。
+- 各回の `.sb3` が `lessons/<NNN>-<topic>/projects/` の下にあり、完成見本は `example*.sb3` の名前で Git に commit されている。活動ディレクトリの直下に `.sb3` が無い。開始用（`starter.sb3`）は作らない。
+- 040-ai-rps の指導案・スライド、および course-plan の 040 の方針が、次の流れに直っている。先生が `projects/example.sb3` で完成見本のデモを見せ、児童は Scratch の初期状態から画像学習とじゃんけんの判定を作る。`grep -rn "starter" courses/` の結果が 0 件である。
+- `package.json` に `slides:*` のスクリプトと `@marp-team/marp-cli` が無い。`.vscode/settings.json` に `marp` が無い。`docs/guides/slidev-guide.md` に Marp の撤去の予定を書いた文が無い。
+- 次の 3 件が、`--from PJR-3E2K` を付けた別の todo として起票されている。040 の `projects/example.sb3` を作ること（担当 BA）。040・050 の指導案に残る `_TODO_` を埋めること。`components/ScratchBlocks.vue` を各回で共有する方法を決めること。
+- PJR-M5SC の確認事項 No.3・No.5・No.6 の結論が、この個票の対応結果に書かれている。No.3 は「完成見本だけを `projects/example*.sb3` として Git で管理し、開始用は作らない」。No.5 は「既存の PPTX は Git に入ったことがなく、移すものが無い」。No.6 は「外部の素材を初めて入れるときに `ATTRIBUTION.md` を作る」。
+- 教材リポジトリで `npx markdownlint-cli2 "courses/**/*.md" "docs/**/*.md"` と、変えたファイルへの `npx prettier --check` がエラーなく通る。5 回分のどのデッキも、活動ディレクトリで `npx slidev build` が失敗しない。
+- executor はファイルの削除・名前の変更をしない。削除と名前の変更は、オーケストレーターが準備の commit で行う。
 
-## 4. 対応結果
+## 4. 作業内容
+
+| No  | 作業                                                                                             | 担当                  | 状態 | メモ                                                     |
+| --- | ------------------------------------------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------------- |
+| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）       | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み      |
+| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す        | executor              | open | 対応結果に回ごとの判断を書く。ファイルは消さない         |
+| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                 | executor              | open | No.2 と同じ run で行う                                   |
+| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す         | executor              | open | No.2 と同じ run で行う                                   |
+| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                    | specdojo-orchestrator | open | 保護された設定のため、教材の feature ブランチで行う      |
+| 6   | `docs/course-design/` を消す                                                                     | specdojo-orchestrator | open | No.2 の結果を indie が確かめた後に、準備の commit で行う |
+| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の `_TODO_`、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | open | `--from PJR-3E2K`                                        |
+| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く        | specdojo-orchestrator | open | close の前の確認                                         |
+
+## 5. 対応結果
 
 _TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
 
-## 5. 関連ドキュメント
+## 6. 関連ドキュメント
 
 - [[prj-0001:pjr-m5sc-lesson-content-structure]]：配置と Slidev の規約、移行方針（6.1）、確認事項（6.2）
 - [[prj-0001:pjr-95rs-revise-lesson-designs]]：第2回の試作と申し送り
