@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_dcd319d2f9054013a8a2eb5f08579101
+  ts: "2026-12-13T06:38:52Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: オーケストレーターの引き継ぎ（2026-12-13、specdojo 0.17.0 への版上げと本家の分割への対応の後）
+    - field: description
+      from: ""
+      to: _TODO_
+    - field: type
+      from: ""
+      to: handoff
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: specdojo-orchestrator
+    - field: registered
+      from: ""
+      to: "2026-12-13"
