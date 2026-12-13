@@ -54,3 +54,16 @@
       from: "-"
       to: "[\"PJR-M5SC の確認事項の扱い: 古い docs/course-design/ は、新しい指導案に足りない内容を確かめてから消し、course-plan のリンクを新しい lesson-plan.md へ向ける。Marp の撤去はこの項目で行う。指導案の `_TODO_` と ScratchBlocks.vue の共有は別の todo にする。素材の出典は、外部の素材を初めて入れるときに ATTRIBUTION.md を作る（2026-12-13、indie）\",\"今ある .sb3 はすべて完成見本で、児童は Scratch の初期状態から作るため、開始用（starter.sb3）は作らない。完成見本は各回の projects/ に `example*.sb3` の名前で置く（2026-12-13、indie）\",\"020 の balloon-game-full.sb3 は、発展の課題まで入った版である（2026-12-13、indie）\",\"040 は開始用を作らない。学習データが作った人の手や環境に左右されるため、先生が projects/example.sb3 でデモを見せ、児童は初期状態から画像学習とじゃんけんの判定を作る流れ（案 A）にする（2026-12-13、indie）\"]"
   previous_event_id: reg_af11d384c00f4b51855ca7b044d3c8c0
+- v: 1
+  id: reg_0b313c1b820243358e42274337fb5bff
+  ts: "2026-12-13T07:26:49Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: work table updated
+  changes:
+    - field: section
+      from: ""
+      to: "作業内容 row 7: 状態, メモ"
+  previous_event_id: reg_93a207d17298479b9aa4888e5390e193

@@ -49,16 +49,16 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                             | 担当                  | 状態 | メモ                                                     |
-| --- | ------------------------------------------------------------------------------------------------ | --------------------- | ---- | -------------------------------------------------------- |
-| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）       | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み      |
-| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す        | executor              | open | 対応結果に回ごとの判断を書く。ファイルは消さない         |
-| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                 | executor              | open | No.2 と同じ run で行う                                   |
-| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す         | executor              | open | No.2 と同じ run で行う                                   |
-| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                    | specdojo-orchestrator | open | 保護された設定のため、教材の feature ブランチで行う      |
-| 6   | `docs/course-design/` を消す                                                                     | specdojo-orchestrator | open | No.2 の結果を indie が確かめた後に、準備の commit で行う |
-| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の `_TODO_`、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | open | `--from PJR-3E2K`                                        |
-| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く        | specdojo-orchestrator | open | close の前の確認                                         |
+| No  | 作業                                                                                             | 担当                  | 状態 | メモ                                                                                 |
+| --- | ------------------------------------------------------------------------------------------------ | --------------------- | ---- | ------------------------------------------------------------------------------------ |
+| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）       | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み                                  |
+| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す        | executor              | open | 対応結果に回ごとの判断を書く。ファイルは消さない                                     |
+| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                 | executor              | open | No.2 と同じ run で行う                                                               |
+| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す         | executor              | open | No.2 と同じ run で行う                                                               |
+| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                    | specdojo-orchestrator | open | 保護された設定のため、教材の feature ブランチで行う                                  |
+| 6   | `docs/course-design/` を消す                                                                     | specdojo-orchestrator | open | No.2 の結果を indie が確かめた後に、準備の commit で行う                             |
+| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の `_TODO_`、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24 |
+| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く        | specdojo-orchestrator | open | close の前の確認                                                                     |
 
 ## 5. 対応結果
 
