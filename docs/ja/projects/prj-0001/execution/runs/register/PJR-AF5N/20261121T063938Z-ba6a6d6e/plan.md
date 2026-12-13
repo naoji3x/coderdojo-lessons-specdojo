@@ -28,7 +28,7 @@ specdojo:
 - `owner`: BA
 - `due`: 2026-11-30
 - `個票`: `docs/ja/projects/prj-0001/controls/project-register/pjr-af5n-balloon-backdrop-order.md`
-- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-AF5N/pjr-af5n-20261121T063938Z-ba6a6d6e/result.md`
+- `result`: `docs/ja/projects/prj-0001/execution/runs/register/PJR-AF5N/20261121T063938Z-ba6a6d6e/result.md`
 
 ## 個票の入力（前提）
 

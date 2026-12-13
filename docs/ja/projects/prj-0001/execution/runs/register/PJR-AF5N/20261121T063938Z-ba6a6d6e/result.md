@@ -7,7 +7,7 @@ specdojo:
   status: blocked
   project_id: prj-0001
   origin: register
-  plan_ref: runs/register/PJR-AF5N/pjr-af5n-20261121T063938Z-ba6a6d6e/plan.md
+  plan_ref: runs/register/PJR-AF5N/20261121T063938Z-ba6a6d6e/plan.md
   started_at: "2026-11-21T06:39:38.405Z"
   completed_at: "2026-11-21T07:25:29.519Z"
   agent: sol-executor

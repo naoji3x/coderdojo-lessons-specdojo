@@ -6,7 +6,7 @@ specdojo:
   mode: review
   status: complete
   project_id: prj-0001
-  plan_ref: runs/schedule/T-SCRATCH-LESSONS-lsd-chase-game-020/T-SCRATCH-LESSONS-lsd-chase-game-020/plan.md
+  plan_ref: runs/schedule/T-SCRATCH-LESSONS-lsd-chase-game-020/20261025T150738Z-02382489/plan.md
   started_at: "2026-10-25T15:07:38.927Z"
   completed_at: "2026-10-25T15:15:22.222Z"
   agent: flash-high-executor

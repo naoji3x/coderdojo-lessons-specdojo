@@ -6,7 +6,7 @@ specdojo:
   mode: review
   status: complete
   project_id: prj-0001
-  plan_ref: runs/schedule/T-SCRATCH-LESSONS-lsd-ai-rps-020/T-SCRATCH-LESSONS-lsd-ai-rps-020/plan.md
+  plan_ref: runs/schedule/T-SCRATCH-LESSONS-lsd-ai-rps-020/20261025T235621Z-875b49e5/plan.md
   started_at: "2026-10-25T23:56:21.307Z"
   completed_at: "2026-10-26T00:01:10.803Z"
   agent: flash-high-executor
