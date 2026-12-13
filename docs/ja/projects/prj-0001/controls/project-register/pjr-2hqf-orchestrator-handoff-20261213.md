@@ -47,7 +47,7 @@ specdojo:
   - 手元の設定 `.specdojo/specdojo.local.config.json` の `external_projects.specdojo` を、`../specdojo-specdojo` に替えた。
   - `prj-0001.code-workspace` も、同じく `../specdojo-specdojo` に替えた（`3242fea`）。
   - 古い clone の同期用 worktree と、その中の symlink は片付けた。
-  - 古い clone（`/workspaces/coderdojo-lessons-workspace/specdojo`）そのものは残っている。消すかどうかは利用者が決める。
+  - 古い clone（`/workspaces/coderdojo-lessons-workspace/specdojo`）も、利用者の依頼で消した（2026-12-13）。
 - 本家への起票:
   - 本家の PJR-TDCD（`notice apply --commit` の個票の表が prettier の整形どおりでない件）を起票した。
   - 本家の project の ID が、こちらと同じ `prj-0001` である。そのため、起票は本家の受信箱に載らず、`--from` でこちらの項目も指せない。本家はこのことを認識している。起票したら ID を利用者から本家へ伝えてもらい、起票の元は個票の入力に書く。
