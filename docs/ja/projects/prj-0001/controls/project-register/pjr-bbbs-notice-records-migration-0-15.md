@@ -44,7 +44,21 @@ specdojo:
 
 ## 5. 対応結果
 
-_TODO_: 完了時に、実施内容・成果物・残課題を記載する。未完了の場合は `-` とする。
+- 2026-12-13 に、specdojo 0.17.0 の `migrate-records.js` で移し終えた（commit `5092a73`、`feature/prj-0001/specdojo-0.17.0` から develop へ取り込み済み）。お知らせは移した後に起票したため、記録として残す。
+- 移す前の `--dry-run` の件数（本実行も同じ）:
+
+  | 段              | moves | updates | missing | skipped |
+  | --------------- | ----- | ------- | ------- | ------- |
+  | run-records     | 0     | 0       | 2       | 0       |
+  | run-dirs        | 1     | 3       | 0       | 0       |
+  | item-named-runs | 7     | 8       | 0       | 0       |
+  | events          | 36    | 0       | 0       | 0       |
+  | record-layout   | 0     | 0       | 0       | 0       |
+  | trial-records   | 0     | 0       | 0       | 0       |
+
+- 確かめたこと: 再度の `--dry-run` でどの段も `moves`・`updates` が空で、`deferred` の段は無い。`exec validate --records-only` が通る。`build --only dashboard` の実行記録の一覧に、移した記録が新しいパスで出る。
+- missing の 2 件（PJR-BR5A の `20261024T113909750Z-5a0bf557`、PJR-W05J の `20261025T043005686Z-80d537ad`）は、止まった run の証拠として `integrate.log` だけを残した記録で、plan と result がない。古い置き場（`execution/exec/evidence/`）にそのまま残す。
+- 作業内容の 6（exec-events の専用ブランチ）は、この project が `sync` も `register_sync` も使っていないため当たらない。
 
 ## 6. 関連ドキュメント
 
