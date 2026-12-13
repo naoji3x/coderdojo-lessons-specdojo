@@ -29,3 +29,28 @@
     - field: registered
       from: ""
       to: "2026-12-13"
+- v: 1
+  id: reg_5fcff18497b84f91b568efed16c6badc
+  ts: "2026-12-13T06:39:04Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: sections "引き継ぎ元と先", "有効な承認の範囲", "注意点", "関連ドキュメント" updated
+  changes:
+    - field: section
+      from: ""
+      to: 引き継ぎ元と先
+    - field: section
+      from: ""
+      to: 有効な承認の範囲
+    - field: section
+      from: ""
+      to: 注意点
+    - field: section
+      from: ""
+      to: 関連ドキュメント
+    - field: description
+      from: _TODO_
+      to: "- 2026-12-13 の Claude Code（Opus）のオーケストレーターのセッションから、次のセッションのオーケストレーターへ引き継ぐ。 - このセッションでは、specdojo を 0.14.0、0.17.0 と上げ、本家の登録簿の分割にも対応した。"
+  previous_event_id: reg_dcd319d2f9054013a8a2eb5f08579101
