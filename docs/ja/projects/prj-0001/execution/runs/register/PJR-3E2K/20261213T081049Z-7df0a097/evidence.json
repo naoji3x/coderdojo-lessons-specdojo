@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3E2K",
+  "run_id": "PJR-3E2K-20261213T081049Z-7df0a097",
+  "stage": {
+    "role": "executor",
+    "actor": "sonnet-executor",
+    "status": "succeeded",
+    "started_at": "2026-12-13T08:11:13.018Z",
+    "completed_at": "2026-12-13T08:14:36.869Z",
+    "exit_code": 0,
+    "attempts": 1
+  },
+  "changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/slides.md",
+      "status": "M"
+    }
+  ],
+  "attempt_changes": [
+    {
+      "path": "docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/020-balloon-game/slides.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/030-music-art/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md",
+      "status": "M"
+    },
+    {
+      "path": "coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/slides.md",
+      "status": "M"
+    }
+  ],
+  "diff_summary": {
+    "files_changed": 6,
+    "summary": ".../pjr-3e2k-migrate-lesson-structure.md           | 39 +++++++++++++---------\n .../20261213T081049Z-7df0a097/pipeline-state.json  | 10 +++---\n 2 files changed, 29 insertions(+), 20 deletions(-)\n[coderdojo-lessons]\n.../lessons/020-balloon-game/lesson-plan.md        |  8 +++----\n .../lessons/020-balloon-game/slides.md             |  2 +-\n .../lessons/030-music-art/lesson-plan.md           |  4 ++--\n .../lessons/040-ai-rps/lesson-plan.md              | 25 +++++++++++++---------\n courses/scratch-basic/lessons/040-ai-rps/slides.md | 24 ++++++++++++++-------\n 5 files changed, 38 insertions(+), 25 deletions(-)"
+  },
+  "validations": [
+    {
+      "source": "executor",
+      "command": "npx prettier --check courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md courses/scratch-basic/lessons/040-ai-rps/slides.md courses/scratch-basic/lessons/020-balloon-game/lesson-plan.md courses/scratch-basic/lessons/020-balloon-game/slides.md courses/scratch-basic/lessons/030-music-art/lesson-plan.md",
+      "status": "passed",
+      "summary": "coderdojo-lessons の変更ファイルは整形済み（以後に直したスライドも個別に再確認した）。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint-cli2 \"courses/**/*.md\" \"docs/**/*.md\"",
+      "status": "passed",
+      "summary": "coderdojo-lessons で指摘0件。"
+    },
+    {
+      "source": "executor",
+      "command": "npx slidev build",
+      "status": "passed",
+      "summary": "010〜050 の5回分の活動ディレクトリで成功した。040 と 020 は以後の小さな直しの後、slidev export で書き出せることと該当ページの表示を確かめた。"
+    },
+    {
+      "source": "executor",
+      "command": "npx prettier --check docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "passed",
+      "summary": "個票は整形済み。"
+    },
+    {
+      "source": "executor",
+      "command": "npx markdownlint -- docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "passed",
+      "summary": "個票の lint は指摘なし。"
+    },
+    {
+      "source": "executor",
+      "command": "npx specdojo catalog validate",
+      "status": "passed",
+      "summary": "dct-scratch-lessons.yaml と dct-index.yaml が OK。"
+    },
+    {
+      "source": "executor",
+      "command": "npm run validate:history-links",
+      "status": "not_applicable",
+      "summary": "実行していない。",
+      "reason": "project リポジトリの package.json に validate:history-links script が無い。"
+    },
+    {
+      "source": "executor",
+      "command": "node tools/check-slidev-files.mjs docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md",
+      "status": "requires_human",
+      "summary": "sandbox の権限承認が必要で実行できなかった。pre-commit かホスト側で確認する。個票は Slidev のデッキではない。"
+    }
+  ],
+  "local_config_overrides": [
+    {
+      "external": "specdojo",
+      "kind": "external-added",
+      "path": "../specdojo-specdojo"
+    }
+  ],
+  "final_message": "executor 担当分を完了した。第4回の指導案とスライドは相手の手を絵文字で表示する作りにし、第2回は example-full.sb3 の次に example.sb3 を見せる流れ、第3回は example.sb3 と example-draw.sb3 の使い分けに直した。個票も更新した。変更ファイルは coderdojo-lessons:courses/scratch-basic/lessons/040-ai-rps/lesson-plan.md、040-ai-rps/slides.md、020-balloon-game/lesson-plan.md、020-balloon-game/slides.md、030-music-art/lesson-plan.md と、個票 docs/ja/projects/prj-0001/controls/project-register/pjr-3e2k-migrate-lesson-structure.md。",
+  "completion_status": "complete",
+  "handoff": [
+    "作業内容 No.8（close の前の確認）は orchestrator が行う。個票では `open` のまま残した。",
+    "`_ASSUMPTION_:` 第4回の画像学習10分・じゃんけん作り15分は変えていない。絵文字表示の「もし〜なら」3つが加わっても収まるかは未検証で、BA が PJR-KFA1 の完成見本作成に合わせて確かめる。",
+    "PJR-KFA1 で作る第4回の `projects/example.sb3` は、相手の手を ✊✌️✋ の絵文字で表示する作りに合わせる。",
+    "第4回の指導案に、児童の Chromebook で絵文字を入力する方法と Stretch3 の吹き出しでの表示を確かめる `_TODO_` を1件追加した。PJR-36MD の対象に含める。",
+    "`.sb3` の中身は開いていない。見本の内容は個票の「入力」に基づく。",
+    "個票 No.5 は、作業ツリーの `package.json`・`.vscode/settings.json`・`slidev-guide.md` に Marp の記述が無いことを根拠に `done` にした。develop への取り込み状況は Git では確かめていない。"
+  ],
+  "log_refs": [
+    {
+      "kind": "agent-output-excerpt",
+      "path": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T081049Z-7df0a097/executor.log",
+      "bytes": 5313,
+      "truncated": false
+    }
+  ]
+}

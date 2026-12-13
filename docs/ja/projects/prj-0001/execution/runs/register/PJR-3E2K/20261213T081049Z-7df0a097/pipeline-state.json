@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task_id": "PJR-3E2K",
+  "run_id": "PJR-3E2K-20261213T081049Z-7df0a097",
+  "updated_at": "2026-12-13T08:15:20.474Z",
+  "stages": {
+    "executor": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-13T08:11:13.018Z",
+      "completed_at": "2026-12-13T08:14:40.321Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T081049Z-7df0a097/evidence.json"
+    },
+    "reporter": {
+      "status": "succeeded",
+      "actor": "sonnet-reporter",
+      "attempts": 1,
+      "started_at": "2026-12-13T08:14:40.350Z",
+      "completed_at": "2026-12-13T08:14:55.326Z",
+      "artifact_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T081049Z-7df0a097/result.md"
+    },
+    "prepare": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-13T08:10:50.231Z",
+      "completed_at": "2026-12-13T08:11:13.013Z",
+      "artifact_ref": null
+    },
+    "integrate": {
+      "status": "succeeded",
+      "actor": "sonnet-executor",
+      "attempts": 1,
+      "started_at": "2026-12-13T08:14:55.730Z",
+      "completed_at": "2026-12-13T08:15:20.474Z",
+      "artifact_ref": null,
+      "repos": {
+        "coderdojo-lessons": {
+          "status": "merged",
+          "commit": "9ff01dcb721efa12e66a9fb98b0107a635be78b4",
+          "merged_at": "2026-12-13T08:15:20.057Z"
+        },
+        "project": {
+          "status": "merged",
+          "commit": null,
+          "merged_at": "2026-12-13T08:15:20.059Z"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "plan_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T081049Z-7df0a097/plan.md",
+    "result_ref": "docs/ja/projects/prj-0001/execution/runs/register/PJR-3E2K/20261213T081049Z-7df0a097/result.md"
+  }
+}
