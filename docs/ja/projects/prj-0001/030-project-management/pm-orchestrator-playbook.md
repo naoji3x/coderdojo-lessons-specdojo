@@ -13,7 +13,7 @@ specdojo:
 
 - 対象は prj-0001（このリポジトリ）と、`repos` で宣言したプロダクトリポジトリ coderdojo-lessons（教材）である。一般的な進め方は、配布されたオーケストレーターの指示（本体）に従う。
 - 本書は、このプロジェクトで実際に起きた止まり方・agent の癖・教材に固有の確かめ方だけを加える。
-- 根拠は specdojo 0.13.0 での 2026-12 の運用である。specdojo の版を上げて exec の振る舞いが変わったとき、または教材の lint の設定を変えたときに書き直す。
+- 根拠は specdojo 0.13.0〜0.17.0 での 2026-12 の運用である。0.15.0 で、実行記録の置き場と名前が変わった（`execution/runs/<種類>/<ID>/<UTC>-<乱数>/`、`exec/events/<タスク ID>/`）。specdojo の版を上げて exec の振る舞いが変わったとき、または教材の lint の設定を変えたときに書き直す。
 
 ## 2. agent の使い分けと癖
 
@@ -41,13 +41,13 @@ npx specdojo exec run --project prj-0001 --register <PJR-XXXX> --worktree \
 
 ## 4. 止まったときの再開
 
-| 止まり方                                                                  | 原因の例                                                                                  | 再開の仕方                                                                                                                                                                                        |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| executor の段で `blocked`（`result is incomplete` など）                  | 1 段で流して result が書かれない。executor が完了条件を満たせずに止まった                 | `--resume` は使えない（`pipeline-state.json` が作られない）。原因を完了条件か流し方で直し、`--force-restart` で流し直す。worktree の変更は捨てられるため、残すなら先に差分を保存する              |
-| executor が「ファイルを消せない」と報告して止まる                         | 完了条件がファイルの削除・名前の変更を求めている                                          | 削除・名前の変更を準備の commit にして、プロダクトリポジトリなら `develop` へ merge してから、完了条件を直して `--force-restart` で流し直す（PJR-V8J8）                                           |
-| reporter の段より後で止まる                                               | reporter の書式の違反、親の検証の失敗など                                                 | 本体の再開の手順に従い、`--resume` を使う                                                                                                                                                         |
-| agy の起動で認証のエラー                                                  | `~/.gemini` のログインが切れた                                                            | 利用者にログインし直してもらい、同じ指定で流し直す                                                                                                                                                |
-| 本家（`external_projects` の specdojo）への起票の commit が hook で止まる | 本家の同期の worktree に `node_modules` がなく、hook が markdownlint-cli を見つけられない | 回避策: 本家 `PJR-3ZT2`。同期の worktree に本家の `node_modules` の symlink を置き、手で commit してから、利用者に `register branch-push --project prj-0001 --sync register` を本家で流してもらう |
+| 止まり方                                                                  | 原因の例                                                                  | 再開の仕方                                                                                                                                                                                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| executor の段で `blocked`（`result is incomplete` など）                  | 1 段で流して result が書かれない。executor が完了条件を満たせずに止まった | `--resume` は使えない（`pipeline-state.json` が作られない）。原因を完了条件か流し方で直し、`--force-restart` で流し直す。worktree の変更は捨てられるため、残すなら先に差分を保存する          |
+| executor が「ファイルを消せない」と報告して止まる                         | 完了条件がファイルの削除・名前の変更を求めている                          | 削除・名前の変更を準備の commit にして、プロダクトリポジトリなら `develop` へ merge してから、完了条件を直して `--force-restart` で流し直す（PJR-V8J8）                                       |
+| reporter の段より後で止まる                                               | reporter の書式の違反、親の検証の失敗など                                 | 本体の再開の手順に従い、`--resume` を使う                                                                                                                                                     |
+| agy の起動で認証のエラー                                                  | `~/.gemini` のログインが切れた                                            | 利用者にログインし直してもらい、同じ指定で流し直す                                                                                                                                            |
+| 本家（`external_projects` の specdojo）への起票の commit が hook で止まる | 本家の clone で `npm install` をしていない                                | 本家の clone（`../specdojo-specdojo`）で `npm install` を流し、起票をやり直す。同期用 worktree の hook は、主の作業ツリーの `node_modules` を使う（本家 PJR-3ZT2・PJR-4J1Y、0.14.0 で直った） |
 
 ## 5. close の前の確かめ方
 
@@ -72,3 +72,5 @@ npx specdojo exec run --project prj-0001 --register <PJR-XXXX> --worktree \
 
 - `specdojo update` などの出力を `grep -v` で絞って読まない。`^  - \.` のような式は、`.` で始まるパス（`.claude/`・`.specdojo/` など）の行も消す。2026-12-05 に、配ったファイルの差分 32 件のうち 29 件を見落とし、本家へ誤った不具合（本家 PJR-PCBP）を起票した。全文を読むか、行の形を確かめてから絞る。
 - 本家の項目の更新（`register update --project specdojo`）は、別のリポジトリからは流せない。本家の項目が本家の同期のブランチにしかない間は、本家の作業ツリーでも `Item not found` になる。本家への依頼は、本家の利用者へ伝える文として渡す。
+- 本家の登録簿は、0.15.0 で `specdojo/specdojo-specdojo` に移った。`external_projects.specdojo` は、手元の設定 `.specdojo/specdojo.local.config.json` で `../specdojo-specdojo` を指す。古い `../specdojo`（`specdojo/specdojo`）の clone へは起票しない（2026-12-13）。
+- `integrate.log` だけの記録 2 件（PJR-BR5A の `20261024T113909750Z-5a0bf557`、PJR-W05J の `20261025T043005686Z-80d537ad`）は、古い置き場（`execution/exec/evidence/`）に残してある。0.17.0 の `migrate-records.js` は、これを missing として残す。0.14.0 の `migrate-run-records.js` は移してしまい、`exec validate --records-only` が止まった（2026-12-06）。
