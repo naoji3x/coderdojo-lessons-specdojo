@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_e3c199d468b24aac9f0daebfeadaf921
+  ts: "2026-12-13T07:26:44Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: ScratchBlocks.vue を各回で共有する方法を決める
+    - field: description
+      from: ""
+      to: 5 回分の components/ScratchBlocks.vue が同じ中身のコピーになっているため、Slidev のデッキの間で共有する方法を決める
+    - field: input
+      from: ""
+      to: "[\"PJR-M5SC で、テーマやコンポーネントを複数のデッキで共有する方法は確かめていないとされた。移行（PJR-3E2K）とは別の仕事として分けた（2026-12-13、indie）\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: low
+    - field: owner
+      from: ""
+      to: ARC
+    - field: registered
+      from: ""
+      to: "2026-12-13"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: "[\"PJR-3E2K\"]"
