@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../../../../../node_modules/specdojo/docs/specdojo/schemas/v1/register-events.schema.yaml
+- v: 1
+  id: reg_f66a80ac8f5449b8aa5a98b73cdc7a52
+  ts: "2026-12-13T07:26:43Z"
+  action: add
+  actor: specdojo-orchestrator
+  from_status: null
+  to_status: open
+  reason: item added
+  changes:
+    - field: status
+      from: ""
+      to: open
+    - field: title
+      from: ""
+      to: 040・050 の指導案に残る \_TODO\_ を埋める
+    - field: description
+      from: ""
+      to: 040-ai-rps（3 件）と 050-original-project（4 件）の lesson-plan.md に残る \_TODO\_ を、実機での確認を含めて埋める
+    - field: input
+      from: ""
+      to: "[\"移行（PJR-3E2K）とは別の仕事として分けた。040 には ML2Scratch の学習データが保存の後も残るかを実機で確かめる `_TODO_` がある（2026-12-13、indie）\"]"
+    - field: type
+      from: ""
+      to: todo
+    - field: priority
+      from: ""
+      to: medium
+    - field: owner
+      from: ""
+      to: BA
+    - field: registered
+      from: ""
+      to: "2026-12-13"
+    - field: due
+      from: ""
+      to: "2026-12-24"
+    - field: derived_from
+      from: ""
+      to: "[\"PJR-3E2K\"]"
