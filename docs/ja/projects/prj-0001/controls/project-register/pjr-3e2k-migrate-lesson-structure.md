@@ -59,16 +59,16 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                              | 担当                  | 状態 | メモ                                                                                               |
-| --- | ------------------------------------------------------------------------------------------------- | --------------------- | ---- | -------------------------------------------------------------------------------------------------- |
-| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）        | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み                                                |
-| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す         | executor              | done | 回ごとの判断は 5.2。ファイルは消していない                                                         |
-| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                  | executor              | done | 5本のリンクを差し替えた                                                                            |
-| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す          | executor              | done | 時間配分の見直しは 5.4                                                                             |
-| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | open | 教材の feature/prj-0001/remove-marp に 35e07d8 で commit した。develop への取り込みは indie が行う |
-| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み                    |
-| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24               |
-| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | orchestrator による close の前の確認。executor が確かめた範囲は 5.4                                |
+| No  | 作業                                                                                              | 担当                  | 状態 | メモ                                                                                       |
+| --- | ------------------------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------ |
+| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）        | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み                                        |
+| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す         | executor              | done | 回ごとの判断は 5.2。ファイルは消していない                                                 |
+| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                  | executor              | done | 5本のリンクを差し替えた                                                                    |
+| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す          | executor              | done | 2回目の run で相手の手を絵文字表示にした。時間配分は変えない（5.4）                        |
+| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | done | 教材 35e07d8。2回目の run の作業ツリーに Marp の依存・スクリプト・設定が無いことを確かめた |
+| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み            |
+| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24       |
+| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | close の前の確認は orchestrator が行う。executor の確認結果は 5.4                          |
 
 ## 5. 対応結果
 
@@ -79,6 +79,14 @@ executor は作業内容の No.2〜4 を行った。成果物はすべて教材�
 - `course-plan.md`：各回のリンクを `lessons/<NNN>-<topic>/lesson-plan.md` に向けた。第4回の方針を直し、見せ合いの約束を追加した。
 - 5回分の `lesson-plan.md`：5.2 の内容を移し、完成見本の `projects/` のパスを書いた。旧設計資料に触れる文は削った。
 - `040-ai-rps` の `lesson-plan.md`・`slides.md`：先生が `projects/example.sb3` でデモを見せ、児童は初期状態から画像学習とじゃんけんの判定を作る流れに直した。
+
+2回目の run では、「2. 入力」の追加分に合わせて次を直した。
+
+- `040-ai-rps`：相手の手を ✊✌️✋ の絵文字で表示し、1〜3の乱数と絵文字を「もし〜なら」で対応させる手順を指導案とスライドに書いた。変数「相手の手」はステージに表示しない。
+- `020-balloon-game`：導入で `projects/example-full.sb3`、続けて `projects/example.sb3` を見せる流れを指導案とスライドに書いた。
+- `030-music-art`：制作用の見本を `projects/example.sb3` とし、`projects/example-draw.sb3` を時間が余ったときのお絵かきサンプルにした。
+
+`course-plan.md` の第4回は1回目の直しで流れが合っているため、変えていない。
 
 ### 5.2. 古い各回の設計との違いと判断
 
@@ -100,11 +108,12 @@ executor は作業内容の No.2〜4 を行った。成果物はすべて教材�
 
 ### 5.4. 残課題
 
-- _ASSUMPTION_: 第4回は児童が作る部分が増えたため、基本制作30分の内訳を、拡張の追加5分・画像学習10分（旧13分）・じゃんけん作り15分（旧12分）にした。45分で収まるかは試していないので、BA が完成見本の作成（PJR-KFA1）に合わせて確かめる。
-- _ASSUMPTION_: 第4回の相手は最初からいる猫とし、手は1〜3の数で表示する。手の絵と「勝敗」の変数は使わない。
-- _ASSUMPTION_: `example.sb3` は標準完成形の見本とした。030 の2件がどの段階まで含むかは、ファイル名からは分からないため指導案で断定していない。
-- `docs/course-design/` の削除（No.6）は、indie が 5.2 の判断を確かめた後に行う。
-- No.5 と No.8 は orchestrator が行う。executor は第4回の `slidev build`、教材の `markdownlint-cli2`、変更ファイルの `prettier --check` が通ることを確かめた。他の4回のビルドは No.8 で確かめる。
+- _ASSUMPTION_: 第4回の基本制作30分の内訳は、拡張の追加5分・画像学習10分・じゃんけん作り15分のままとした。絵文字表示の「もし〜なら」3つが加わっても収まるかは試していないので、BA が完成見本の作成（PJR-KFA1）に合わせて確かめる。
+- PJR-KFA1 で作る第4回の `example.sb3` は、相手の手を絵文字で表示する作りに合わせる。
+- 第4回の指導案に、Chromebook での絵文字の入力と表示を確かめる `_TODO_` を1件追加した。PJR-36MD の対象に含める。
+- executor は2回目の run で次を確かめた。5回分のデッキの `slidev build`、教材の `markdownlint-cli2`、変更ファイルの `prettier --check` が通る。`courses/` に `starter` と `example-music-art` が無い。第4回の11・14ページと第2回の3ページは書き出した画像で表示を見た。
+- `.sb3` の中身は executor が開いていない。見本の内容は「2. 入力」に基づく。
+- No.8 は orchestrator が行う。
 
 ## 6. 関連ドキュメント
 
