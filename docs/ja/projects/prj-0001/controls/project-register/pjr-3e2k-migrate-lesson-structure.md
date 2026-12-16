@@ -68,7 +68,7 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 | 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | done | 教材 35e07d8 で撤去し、indie の依頼で specdojo-orchestrator が develop へ 4c1ff33 で取り込んだ |
 | 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み                |
 | 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24           |
-| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | close の前の確認は orchestrator が行う。executor の確認結果は 5.4                              |
+| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | done | 確認の結果は 5.5                                                                               |
 
 ## 5. 対応結果
 
@@ -114,6 +114,16 @@ executor は作業内容の No.2〜4 を行った。成果物はすべて教材�
 - executor は2回目の run で次を確かめた。5回分のデッキの `slidev build`、教材の `markdownlint-cli2`、変更ファイルの `prettier --check` が通る。`courses/` に `starter` と `example-music-art` が無い。第4回の11・14ページと第2回の3ページは書き出した画像で表示を見た。
 - `.sb3` の中身は executor が開いていない。見本の内容は「2. 入力」に基づく。
 - No.8 は orchestrator が行う。
+
+### 5.5. close の前の確認（specdojo-orchestrator）
+
+教材リポジトリの develop（`9ff01dc`）で、次を確かめた。
+
+- `docs/course-design` を指す参照、`courses/` の `starter` と `example-music-art` は、どれも 0 件である。`docs/course-design/` は無い（`b7a3c72`）。
+- `.sb3` は各回の `projects/example*.sb3` にあり、活動ディレクトリの直下には無い（`6eb8653`・`f77911a`）。
+- `package.json`・`.vscode/settings.json`・`slidev-guide.md` に Marp は残っていない（`35e07d8`）。
+- 教材の `markdownlint-cli2` と、変えたファイルの `prettier --check` はエラーがない。5 回分のデッキの `slidev build` はすべて成功した。
+- 040 の申し送りは、PJR-KFA1 と PJR-36MD の入力に書いた。
 
 ## 6. 関連ドキュメント
 

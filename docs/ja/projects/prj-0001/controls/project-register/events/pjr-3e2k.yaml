@@ -187,3 +187,19 @@
       from: ""
       to: "作業内容 row 5: メモ"
   previous_event_id: reg_ae5bc23db2af4e0684f9f5fa78aa4ccf
+- v: 1
+  id: reg_9f78d41b12044ae2a952bd514cabbc50
+  ts: "2026-12-16T14:52:30Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: review
+  reason: work table updated; appended to "対応結果"
+  changes:
+    - field: section
+      from: ""
+      to: "作業内容 row 8: 状態, メモ"
+    - field: section
+      from: ""
+      to: 対応結果 appended
+  previous_event_id: reg_d0b9b517368b43d981469ffb72c8a569
