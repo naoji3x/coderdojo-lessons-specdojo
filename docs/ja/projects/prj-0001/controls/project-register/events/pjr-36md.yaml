@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: "[\"PJR-3E2K\"]"
+- v: 1
+  id: reg_a6f86b0801354476924c94bc934c26b2
+  ts: "2026-12-16T14:52:15Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: "[\"移行（PJR-3E2K）とは別の仕事として分けた。040 には ML2Scratch の学習データが保存の後も残るかを実機で確かめる `_TODO_` がある（2026-12-13、indie）\"]"
+      to: "[\"移行（PJR-3E2K）とは別の仕事として分けた。040 には ML2Scratch の学習データが保存の後も残るかを実機で確かめる `_TODO_` がある（2026-12-13、indie）\",\"PJR-3E2K の 2 回目の run で、040 の指導案に `_TODO_` が 1 件増えた。児童の Chromebook で ✊✌️✋ を入力する方法と、Stretch3 の吹き出しに正しく表示されることの確認で、これも対象に含める\"]"
+  previous_event_id: reg_f66a80ac8f5449b8aa5a98b73cdc7a52
