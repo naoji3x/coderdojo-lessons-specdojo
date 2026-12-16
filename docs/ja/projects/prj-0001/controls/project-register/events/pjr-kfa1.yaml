@@ -38,3 +38,16 @@
     - field: derived_from
       from: ""
       to: "[\"PJR-3E2K\"]"
+- v: 1
+  id: reg_fa119075d71349a5843fdf326b31bb71
+  ts: "2026-12-16T14:52:10Z"
+  action: update
+  actor: specdojo-orchestrator
+  from_status: open
+  to_status: open
+  reason: fields updated
+  changes:
+    - field: input
+      from: "[\"040 は開始用を作らず、先生が完成見本でデモを見せた後、児童が初期状態から画像学習と判定を作る流れにする（PJR-3E2K、2026-12-13、indie）\"]"
+      to: "[\"040 は開始用を作らず、先生が完成見本でデモを見せた後、児童が初期状態から画像学習と判定を作る流れにする（PJR-3E2K、2026-12-13、indie）\",\"見本は、相手（猫）の手を ✊✌️✋ の絵文字で表示する作りにする。1〜3 の乱数と絵文字の対応は、040 の指導案の 4.2 に合わせる（PJR-3E2K、2026-12-13、indie）\",\"「もし〜なら」が 3 つ増えたじゃんけん作りが 15 分に収まるかを、見本を作るときに合わせて確かめる（PJR-3E2K の 5.4 の申し送り）\"]"
+  previous_event_id: reg_cf755ab6ff6441aeb73875b2c40a7d06
