@@ -59,16 +59,16 @@ PJR-M5SCで決定したB案（courses/sessions/events、活動ディレクトリ
 
 ## 4. 作業内容
 
-| No  | 作業                                                                                              | 担当                  | 状態 | メモ                                                                                       |
-| --- | ------------------------------------------------------------------------------------------------- | --------------------- | ---- | ------------------------------------------------------------------------------------------ |
-| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）        | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み                                        |
-| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す         | executor              | done | 回ごとの判断は 5.2。ファイルは消していない                                                 |
-| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                  | executor              | done | 5本のリンクを差し替えた                                                                    |
-| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す          | executor              | done | 2回目の run で相手の手を絵文字表示にした。時間配分は変えない（5.4）                        |
-| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | done | 教材 35e07d8。2回目の run の作業ツリーに Marp の依存・スクリプト・設定が無いことを確かめた |
-| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み            |
-| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24       |
-| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | close の前の確認は orchestrator が行う。executor の確認結果は 5.4                          |
+| No  | 作業                                                                                              | 担当                  | 状態 | メモ                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------- | --------------------- | ---- | ---------------------------------------------------------------------------------------------- |
+| 1   | 完成見本の `.sb3` を各回の `projects/` へ移し、030 の 2 件を Git に入れる（準備の commit）        | specdojo-orchestrator | done | 教材 `6eb8653`、develop へ `79e2717` で取り込み済み                                            |
+| 2   | 古い `docs/course-design/` と新しい指導案の違いを回ごとに洗い出し、要る内容を指導案へ移す         | executor              | done | 回ごとの判断は 5.2。ファイルは消していない                                                     |
+| 3   | course-plan の各回へのリンクを、新しい `lesson-plan.md` へ向ける                                  | executor              | done | 5本のリンクを差し替えた                                                                        |
+| 4   | 040 の指導案・スライド・course-plan を、先生のデモの後に児童が初期状態から作る流れへ直す          | executor              | done | 2回目の run で相手の手を絵文字表示にした。時間配分は変えない（5.4）                            |
+| 5   | Marp を撤去する（`package.json`・`.vscode/settings.json`・`slidev-guide.md`）                     | specdojo-orchestrator | done | 教材 35e07d8 で撤去し、indie の依頼で specdojo-orchestrator が develop へ 4c1ff33 で取り込んだ |
+| 6   | `docs/course-design/` を消す                                                                      | specdojo-orchestrator | done | indie が 5.2 を確かめた。教材 b7a3c72 で消し、develop へ 8a0ffc1 で取り込み済み                |
+| 7   | 別の todo を 3 件起票する（040 の `example.sb3`、指導案の未確認事項、`ScratchBlocks.vue` の共有） | specdojo-orchestrator | done | PJR-KFA1（BA）・PJR-36MD（BA）・PJR-A52E（ARC）を起票した。期限はいずれも 2026-12-24           |
+| 8   | lint・prettier・Slidev のビルドで確かめ、確認事項 No.3・No.5・No.6 の結論を対応結果に書く         | specdojo-orchestrator | open | close の前の確認は orchestrator が行う。executor の確認結果は 5.4                              |
 
 ## 5. 対応結果
 
