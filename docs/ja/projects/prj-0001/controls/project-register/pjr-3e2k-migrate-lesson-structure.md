@@ -2,14 +2,16 @@
 specdojo:
   id: prj-0001:pjr-3e2k-migrate-lesson-structure
   type: project
-  status: draft
+  status: ready
   rulebook: specdojo:pjr-rulebook
   part_of:
     - prj-0001:pjr-index
   item_type: todo
-  item_status: review
+  item_status: done
   priority: medium
   registered_at: "2026-10-20T22:58:53Z"
+  completed_at: "2026-12-16T14:52:42Z"
+  conclusion: B案のディレクトリ体系への移行を終えた。古い各回の設計を消し、Marp を撤去し、見本を projects/example*.sb3 に揃えた。残りは PJR-KFA1・PJR-36MD・PJR-A52E で扱う
   derived_from:
     - PJR-M5SC
 ---

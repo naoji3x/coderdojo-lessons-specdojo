@@ -203,3 +203,22 @@
       from: ""
       to: 対応結果 appended
   previous_event_id: reg_d0b9b517368b43d981469ffb72c8a569
+- v: 1
+  id: reg_fc3249c2e8244ad8b369123240105b72
+  ts: "2026-12-16T14:52:42Z"
+  action: close
+  actor: specdojo-orchestrator
+  from_status: review
+  to_status: done
+  reason: exec run を 2 回流し、完了条件を specdojo-orchestrator が実物で確かめ、indie が close を承認した
+  changes:
+    - field: status
+      from: review
+      to: done
+    - field: completed
+      from: "-"
+      to: "2026-12-16"
+    - field: conclusion
+      from: "-"
+      to: B案のディレクトリ体系への移行を終えた。古い各回の設計を消し、Marp を撤去し、見本を projects/example*.sb3 に揃えた。残りは PJR-KFA1・PJR-36MD・PJR-A52E で扱う
+  previous_event_id: reg_9f78d41b12044ae2a952bd514cabbc50
